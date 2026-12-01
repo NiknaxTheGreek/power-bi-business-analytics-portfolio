@@ -45,6 +45,6 @@ The original Power BI project moves from **Campaign Overview** to **Customer Seg
 
 [Explore the full HTML dashboard set](https://bi-portfolio-dashboard-previews.vercel.app/term-deposit-marketing.html) · [Native Power BI project](MarketingContacts.pbip) · [Source CSV](data/term-deposit-marketing-2020.csv) · [Source provenance](data/README.md)
 
-The HTML version is independent, not an embedded Power BI report. The PDF is a Checkpoint 2 analytical draft. For implementation and limits, see [KPI definitions](../docs/METRICS_AND_ASSUMPTIONS.md), [setup](../SETUP.md) and [validation](../VALIDATION.md).
+The HTML version is independent, not an embedded Power BI report. For implementation and limitations, see [KPI definitions](../docs/METRICS_AND_ASSUMPTIONS.md), [setup](../SETUP.md) and [validation](../VALIDATION.md).
 
 [Back to the portfolio](../README.md)
