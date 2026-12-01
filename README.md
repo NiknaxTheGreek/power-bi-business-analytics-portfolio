@@ -1,72 +1,76 @@
-# Power BI | Business Intelligence Case Studies
+# Power BI | Business Intelligence Portfolio
 
-**How should a bank evaluate its outreach? Which insurance claims need attention? Why can strong sales still produce a loss?**
+**Turning business data into measurable findings and better-informed decisions.**
 
-These case studies explore three everyday management problems. They show how I use **Power BI, Power Query, DAX and data modelling** to turn source records into measurable answers—and how those answers inform decisions.
+These case studies examine three common business challenges: improving marketing performance, monitoring insurance claims, and understanding profitability. Each combines **Power BI, Power Query, DAX and data modelling** with an evidence-based assessment of what management can do next.
 
-## 01 · Term Deposit Marketing
+## [01 · Term Deposit Marketing](01-bank-marketing/README.md)
 
-### Business question
+**Business question:** How does term-deposit subscription performance vary across customer segments, contact channels and outreach frequency, and how can the marketing team use these findings to improve campaign decisions?
 
-**How does term-deposit subscription performance vary across customer segments, contact channels and outreach frequency, and how can the marketing team use these findings to improve campaign decisions?**
+**Dataset.** The historical bank-marketing data contain **40,000 contact records**. Customer fields include age, occupation, education, marital status, account balance and loans. Contact fields include channel, day, month, number of campaign contacts, call duration and subscription outcome. Together, they support comparisons of **who subscribed**, **how they were reached** and **how often they were contacted**.
 
-A bank has more than a list of successful sales. Its historical contact records describe **age, occupation, education, account balance, loans, communication channel, contact frequency, call duration and subscription outcome**. Together, these fields allow us to compare *who converts*, *how they were contacted* and *how often*.
+**Approach.** I calculated subscription conversion rates within each group, alongside contact counts. I also checked the completeness of the channel field and compared conversion across contact-frequency bands.
 
-I calculated **record-level subscription rates** for each customer and contact group, keeping the number of records alongside every percentage. The campaign converted **2,896 of 40,000 contacts (7.24%)**. Cellular records converted at **8.96%**, against **3.89%** for records with an unknown channel.
+**Key findings**
 
-But there is a catch: **31.9% of channels are unclassified**. Almost all these records occur in May and June. Meanwhile, conversion is **8.59%** for one-contact records and **4.81%** for six-or-more-contact records. Neither comparison proves a better channel or an optimal calling policy.
+- **Overall conversion:** **7.24%** — 2,896 subscriptions from 40,000 contact records.
+- **Contact channel:** Cellular **8.96%** vs unknown **3.89%** conversion. However, **31.9%** of all records have an unknown channel; **97.5%** of those occur in May–June.
+- **Customer age:** Ages 60+ **18.02%** (**131 of 727** records) vs ages 45–59 **5.98%**.
+- **Contact frequency:** One contact **8.59%** vs six or more **4.81%** conversion.
 
-**What should the team do?** Repair channel capture first. Then test follow-up rules with a customer-level control group, including costs and complaints.
+**Business implication.** The channel data need improvement before the team can confidently compare contact methods. Differences in age and contact frequency suggest questions for controlled testing, not proven causes of conversion.
 
-[**Explore the full HTML dashboard set**](https://bi-portfolio-dashboard-previews.vercel.app/term-deposit-marketing.html) · [Illustrated Power BI walkthrough](01-bank-marketing/DASHBOARD_WALKTHROUGH.md) · [Native Power BI project](01-bank-marketing/MarketingContacts.pbip) · [Analytical report](01-bank-marketing/reports/Bank_Marketing_Analysis_Report_Checkpoint2_Draft.pdf) · [Detailed analysis](01-bank-marketing/README.md)
+**Explore:** [Dashboards (HTML)](https://bi-portfolio-dashboard-previews.vercel.app/term-deposit-marketing.html) · [Power BI project](01-bank-marketing/MarketingContacts.pbip) · [Report (PDF)](01-bank-marketing/reports/Bank_Marketing_Analysis_Report_Checkpoint2_Draft.pdf) · [Screenshot walkthrough](01-bank-marketing/DASHBOARD_WALKTHROUGH.md)
 
-## 02 · Insurance Claims Operations
+## [02 · Insurance Claims Operations](02-insurance-claims/README.md)
 
-### Business question
+**Business question:** How can claims operations and finance teams monitor claim outcomes, identify areas requiring attention, and evaluate the progression of claims from submission through approval and payment?
 
-**How can claims operations and finance teams monitor claim outcomes, identify areas requiring attention, and evaluate the progression of claims from submission through approval and payment?**
+**Dataset.** The **synthetic pet-insurance data** comprise a claims table and a policy table, linked by policy ID. Claims include type, status, claim date, requested amount, approved amount and paid amount. Policies contain plan type, coverage dates, status, premiums, province and pet details. The relationship supports comparisons across **claim stages**, **policy plans** and **claim types**.
 
-The synthetic pet-insurance data link **claim records** to **policy records**. Claims provide status, type, date and requested, approved and paid amounts. Policies add coverage dates, plan, policy status, premium, province and pet details. This relationship lets us investigate workloads and financial progression across plans and claim types.
+**Approach.** I reconciled claims by status, calculated the **resolution and approval rates**, and compared amounts claimed, approved and paid. These measures use different denominators:
 
-I reconciled the status categories and calculated two distinct measures:
+- **Resolution rate:** Resolved claims ÷ all claims.
+- **Approval rate:** Approved-or-paid claims ÷ resolved claims.
 
-- **Resolution rate = resolved claims ÷ all claims.** It describes the share that reached a resolved status.
-- **Approval rate = approved-or-paid claims ÷ resolved claims.** It describes the share of resolved outcomes that were successful.
+**Key findings**
 
-Of **1,543 claims**, **1,235 are resolved (80.04% resolution rate)**. **1,082 of those are approved or paid (87.61% approval rate)**.
+- **Claims recorded:** **1,543**, across **751 policies**.
+- **Resolution rate:** **80.04%** — 1,235 of 1,543 claims have resolved statuses.
+- **Approval rate:** **87.61%** — 1,082 of 1,235 resolved claims are approved or paid.
+- **Financial progression:** **14.18M claimed** vs **8.14M approved** vs **5.18M paid**, in unspecified monetary units.
+- **Reconciliation:** **2.96M** in approved amounts without recorded payment completion is associated with **410 claims** still marked APPROVED.
 
-The financial bridge is equally revealing. Recorded totals are **14.18M claimed**, **8.14M approved** and **5.18M paid** in *unspecified source units*. The **2.96M difference** between approved and paid amounts reconciles to **410 claims still marked APPROVED**. That identifies records for review, **not proven late payments**.
+**Business implication.** Claims and finance teams can use the status and amount reconciliation to prioritise follow-up. The records do **not** establish that any payment is overdue; approval dates and payment deadlines are needed for that assessment.
 
-**What should the teams do?** Reconcile approved claims against payment records. Capture approval and due dates before attempting to measure settlement delays.
+**Explore:** [Dashboards (HTML)](https://bi-portfolio-dashboard-previews.vercel.app/insurance-claims-operations.html) · [Power BI project](02-insurance-claims/Insurance_Pets.pbip) · [Report (PDF)](02-insurance-claims/reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf) · [Screenshot walkthrough](02-insurance-claims/DASHBOARD_WALKTHROUGH.md)
 
-[**Explore the full HTML dashboard set**](https://bi-portfolio-dashboard-previews.vercel.app/insurance-claims-operations.html) · [Illustrated Power BI walkthrough](02-insurance-claims/DASHBOARD_WALKTHROUGH.md) · [Native Power BI project](02-insurance-claims/Insurance_Pets.pbip) · [Analytical report](02-insurance-claims/reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf) · [Detailed analysis](02-insurance-claims/README.md)
+## [03 · Sales & Profitability](03-sales-profitability/README.md)
 
-## 03 · Sales & Profitability
+**Business question:** How does profitability vary across products, countries and customer segments, and what role do sales, costs and discounts play in determining financial performance?
 
-### Business question
+**Dataset.** Microsoft's **Financial Sample** contains **700 dated sales observations**. Its fields identify products, countries, customer segments, discount bands, units and prices. Gross sales, discounts, net sales, cost of goods sold (COGS) and profit allow us to compare **revenue**, **cost** and **margin** across business groups and months.
 
-**How does profitability vary across products, countries and customer segments, and what role do sales, costs and discounts play in determining financial performance?**
+**Approach.** I reconciled net sales and profit, then calculated **weighted profit margin = total profit ÷ total sales**. I compared results by product, country and segment, before examining Enterprise's cost and discount structure.
 
-The **Microsoft Financial Sample** contains dated sales observations covering **country, customer segment, product, units, selling price, discounts, gross sales, net sales, COGS and profit**. These fields let us compare revenue with the cost of earning it—across markets, products and time.
+**Key findings**
 
-I reconciled **net sales = gross sales − discounts** and **profit = net sales − COGS**. I then compared **weighted profit margins** by segment, country and product.
+- **Overall performance:** **$118.73M sales** and **$16.89M profit** — a **14.23% margin**.
+- **Customer segments:** Government contributes **$11.39M profit** (**67.41%** of total). Enterprise records a **$614,546 loss**, with all **58 loss-making observations** in that segment.
+- **Countries and products:** The US has the lowest country margin (**11.97%**). Paseo produces **$4.80M product profit**; Amarilla has the highest product margin (**15.86%**).
+- **Enterprise economics:** COGS equal **96% of gross sales**, leaving **4% before discounts**. Every loss-making Enterprise record exceeds that discount threshold.
+- **Scenario analysis:** A **4% Enterprise discount cap** gives approximately **+$162,776 modelled profit** *if gross sales and COGS remain unchanged*.
 
-The business records **$118.73M in sales** and **$16.89M in profit**, a **14.23% margin**. Yet Enterprise loses **$614,546**. In its **100 records**, COGS are consistently **96% of gross sales**, leaving only **4% before discounts**. All **58 loss-making Enterprise records** exceed that discount threshold.
+**Business implication.** Enterprise's narrow pre-discount margin warrants a focused pricing and cost review. The scenario is an accounting sensitivity test, **not** a forecast of sales volume, customer response or realised profit.
 
-I also modelled a **4% Enterprise discount cap**. Under unchanged gross sales and COGS, it moves the segment's calculated profit to approximately **+$162,776**. That is a fixed-volume scenario, **not a prediction** of how customers would respond.
+**Explore:** [Dashboards (HTML)](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html) · [Power BI project](03-sales-profitability/Sales_Profitability.pbip) · [Report (PDF)](03-sales-profitability/reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf) · [Screenshot walkthrough](03-sales-profitability/DASHBOARD_WALKTHROUGH.md)
 
-**What should the commercial team do?** Review Enterprise costs and trial a targeted discount guardrail. Measure the effect on volume, margin and customer retention before changing policy.
+## Explore the work
 
-[**Explore the full HTML dashboard set**](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html) · [Illustrated Power BI walkthrough](03-sales-profitability/DASHBOARD_WALKTHROUGH.md) · [Native Power BI project](03-sales-profitability/Sales_Profitability.pbip) · [Analytical report](03-sales-profitability/reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf) · [Detailed analysis](03-sales-profitability/README.md)
+- **Dashboards (HTML):** Browser-based versions for exploring each complete dashboard set. These are independent implementations, not embedded Power BI reports.
+- **Power BI project:** The editable `.pbip` and its accompanying report and semantic-model folders. [Download the repository](https://github.com/NiknaxTheGreek/power-bi-portfolio/archive/refs/heads/main.zip) and follow the [setup guide](SETUP.md).
+- **Report (PDF):** The business analysis, supporting calculations and recommendations.
+- **Screenshot walkthrough:** Original Power BI Desktop dashboard images embedded alongside explanations of selected filter states.
 
-## Examine the work
-
-**See the original Power BI dashboards.** Each illustrated walkthrough embeds the actual Power BI Desktop captures, alongside a selected-filter example and an explanation of what changes. The main README stays focused on the business cases.
-
-**Explore in a browser.** Each HTML link opens an independent, source-derived implementation. These are **not embedded Power BI Service reports** and may not reproduce every native visual.
-
-**Inspect the modelling.** [Download the full repository](https://github.com/NiknaxTheGreek/power-bi-portfolio/archive/refs/heads/main.zip) to open each editable `.pbip` project *with* its matching Report and SemanticModel folders. See [setup](SETUP.md), [KPI definitions](docs/METRICS_AND_ASSUMPTIONS.md), [data provenance](docs/DATA_PROVENANCE.md) and [validation evidence](VALIDATION.md).
-
-The linked PDFs remain **Checkpoint 2 analytical drafts**. Source-data tests do not substitute for independent DAX execution or a fresh Desktop interaction audit. These are portfolio case studies, not commissioned client engagements.
-
-**Nicholas Perikli · December 2026**
+For technical detail, see [metric definitions](docs/METRICS_AND_ASSUMPTIONS.md), [data provenance](docs/DATA_PROVENANCE.md) and [validation checks](VALIDATION.md).
