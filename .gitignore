@@ -1,0 +1,9 @@
+**/.pbi/
+**/localSettings.json
+**/cache.abf
+*.pbitmp
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+*.zip
