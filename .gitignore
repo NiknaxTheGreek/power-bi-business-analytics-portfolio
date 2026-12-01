@@ -1,4 +1,6 @@
+# Power BI caches and user-local state
 **/.pbi/
+**/*.pbi/cache.abf
 **/localSettings.json
 **/cache.abf
 *.pbitmp
@@ -6,4 +8,6 @@
 *.log
 .DS_Store
 Thumbs.db
+# Generated artifacts outside the repository
 *.zip
+# PowerShell modifies local TMDL File.Contents paths; review before committing those changes.

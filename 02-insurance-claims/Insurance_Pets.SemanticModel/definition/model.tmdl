@@ -1,0 +1,25 @@
+model Model
+	culture: en-ZA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ZA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fact_claims","dim_policy"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","TMDLView_Desktop","DevMode"]
+
+ref table fact_claims
+ref table DateTableTemplate_f160ee79-d979-4fa8-9341-9a82b774e704
+ref table LocalDateTable_0d3bbb66-c23c-4dbd-8d5a-e725b20cc6b5
+ref table LocalDateTable_f328aa81-520d-4cbc-b92d-8e0f1c4611f9
+ref table dim_policy
+ref table LocalDateTable_26a7d477-a970-4d47-90e9-cd7efa20450d
+ref table LocalDateTable_ff962dee-8ae6-469c-8aaa-56ce824cdef5
+
+ref cultureInfo en-ZA
+

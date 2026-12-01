@@ -1,0 +1,263 @@
+table financials
+	lineageTag: b7f7dca8-d64a-4c63-bacb-4137fda4d322
+
+	measure 'Total Sales' = ```
+			
+			SUM(financials[Sales])
+			
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: 29f7fa33-5507-4a23-a498-5d37e4667db2
+
+
+	measure 'Total Profit' = ```
+			
+			SUM(financials[Profit])
+			
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: 7f5cec9d-aaac-4b97-a06d-c40fd854c440
+
+
+	measure 'Profit Margin %' =
+			
+			DIVIDE(
+			    [Total Profit],
+			    [Total Sales]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 737c45e7-fdcb-49ac-91e8-985c724aeeaf
+
+	measure 'Total Units Sold' = ```
+			
+			SUM(financials[Units Sold])
+			
+			```
+		formatString: #,##0.0
+		lineageTag: bb4f59f2-4cb5-4895-be55-e7dc1bb2a5e6
+
+
+	measure 'Total Discounts' = ```
+			
+			SUM(financials[Discounts])
+			
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: 63afe28a-1c34-49c9-bf48-65ff7d4e787a
+
+
+	measure 'Total Gross Sales' = ```
+			
+			SUM(financials[Gross Sales])
+			
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: 7e7ce439-e072-483e-90f6-fddc9d4c099a
+
+
+	measure 'Discount Rate %' = ```
+			
+			DIVIDE(
+			    [Total Discounts],
+			    [Total Gross Sales]
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a73b3815-6178-4d21-aa27-6dd1c99dad06
+
+	measure 'Sales Reconciliation Difference' = ```
+			
+			ROUND(
+			    [Total Gross Sales] - [Total Discounts] - [Total Sales],
+			    2
+			)
+			
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: 5cc14c04-6b22-4411-a6d1-4be612435319
+
+
+	measure 'Total COGS' = ```
+			
+			SUM(financials[COGS])
+			
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: 64d7754b-674f-44cc-b088-3f84044c18f5
+
+
+	measure 'Profit Reconciliation Difference' = ```
+			
+			ROUND(
+			    [Total Sales] - [Total COGS] - [Total Profit],
+			    2
+			)
+			
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: 76656f44-7625-4ef7-aceb-6d37b9a02690
+
+
+	column Segment
+		dataType: string
+		lineageTag: fc540c50-0904-47b5-b673-a471737eb0eb
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: cddb20f7-b2e4-481b-8518-7d48a00a20d2
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 168653ce-0442-4f55-a15a-311dc35e593e
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Band'
+		dataType: string
+		lineageTag: 9c11152a-12d3-4abc-a9b7-4158f7ea713a
+		summarizeBy: none
+		sourceColumn: Discount Band
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Units Sold'
+		dataType: double
+		lineageTag: b509e4b1-fd11-4964-8d4d-c70c2ee846cc
+		summarizeBy: sum
+		sourceColumn: Units Sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Manufacturing Price'
+		dataType: int64
+		formatString: 0
+		lineageTag: 684c763d-c674-4399-abea-4a61dab292a5
+		summarizeBy: sum
+		sourceColumn: Manufacturing Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sale Price'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b2a13f5-dc1f-4f93-b3bc-8c280e18c495
+		summarizeBy: sum
+		sourceColumn: Sale Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Sales'
+		dataType: double
+		lineageTag: 0d0dba0e-2746-4efb-898c-3e1b525ed86d
+		summarizeBy: sum
+		sourceColumn: Gross Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discounts
+		dataType: double
+		lineageTag: ff015b37-9936-4cb1-9256-215967d945a3
+		summarizeBy: sum
+		sourceColumn: Discounts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sales
+		dataType: double
+		lineageTag: 0800b62d-a958-48e0-8eb0-2e7b8878a4a1
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COGS
+		dataType: double
+		lineageTag: 99241a7b-2cc1-437f-8bf1-12e605f5cfd1
+		summarizeBy: sum
+		sourceColumn: COGS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Profit
+		dataType: double
+		lineageTag: 4ec4e8ca-1845-4454-80ce-b9e31b6628d0
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fef61753-f3dc-44c6-ba1b-59f6f90bb414
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e42358c-9dab-41b1-a8ee-02114a74ef27
+		summarizeBy: sum
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 459d8a14-e608-4fdd-94ba-600e0595339e
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 945baae1-6688-4fd5-b500-c50498449e17
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition financials = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\BI_Portfolio_Data\Financial Sample.xlsx"), null, true),
+				    financials_Table = Source{[Item="financials",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(financials_Table,{{"Segment", type text}, {"Country", type text}, {"Product", type text}, {"Discount Band", type text}, {"Units Sold", type number}, {"Manufacturing Price", Int64.Type}, {"Sale Price", Int64.Type}, {"Gross Sales", type number}, {"Discounts", type number}, {" Sales", type number}, {"COGS", type number}, {"Profit", type number}, {"Date", type date}, {"Month Number", Int64.Type}, {"Month Name", type text}, {"Year", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{" Sales", "Sales"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

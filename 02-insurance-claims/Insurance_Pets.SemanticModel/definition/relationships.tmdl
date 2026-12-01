@@ -1,0 +1,24 @@
+relationship 0d4d3e42-31e3-4edf-80a1-cc2cce584410
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_claims.claim_date
+	toColumn: LocalDateTable_0d3bbb66-c23c-4dbd-8d5a-e725b20cc6b5.Date
+
+relationship 18a0b778-8bf3-4625-b22d-c157cae27534
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_claims.latest_payment_date
+	toColumn: LocalDateTable_f328aa81-520d-4cbc-b92d-8e0f1c4611f9.Date
+
+relationship 51230fe6-4d10-48e4-bb16-8f3d6482efa5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_policy.start_date
+	toColumn: LocalDateTable_26a7d477-a970-4d47-90e9-cd7efa20450d.Date
+
+relationship 18e44844-6612-4b1d-8779-427c12470cfb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_policy.end_date
+	toColumn: LocalDateTable_ff962dee-8ae6-469c-8aaa-56ce824cdef5.Date
+
+relationship AutoDetected_7c1c0d74-9d07-4a77-a7d7-b12ee730efcc
+	fromColumn: fact_claims.policy_id
+	toColumn: dim_policy.policy_id
+

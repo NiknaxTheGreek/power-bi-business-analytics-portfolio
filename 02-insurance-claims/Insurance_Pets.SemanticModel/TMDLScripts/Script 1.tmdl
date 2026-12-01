@@ -1,0 +1,52 @@
+
+createOrReplace
+
+    ref table fact_claims
+
+        measure 'Total Claims' = COUNTROWS(fact_claims)
+            formatString: #,##0
+
+        measure 'Submitted Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] = "SUBMITTED")
+            formatString: #,##0
+
+        measure 'Assessed Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] = "ASSESSED")
+            formatString: #,##0
+
+        measure 'Approved Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] = "APPROVED")
+            formatString: #,##0
+
+        measure 'Paid Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] = "PAID")
+            formatString: #,##0
+
+        measure 'Rejected Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] = "REJECTED")
+            formatString: #,##0
+
+        measure 'Pending Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] IN {"SUBMITTED", "ASSESSED"})
+            formatString: #,##0
+
+        measure 'Successful Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] IN {"APPROVED", "PAID"})
+            formatString: #,##0
+
+        measure 'Resolved Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] IN {"APPROVED", "PAID", "REJECTED"})
+            formatString: #,##0
+
+        measure 'Approval Rate' = DIVIDE(CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] IN {"APPROVED", "PAID"}), CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] IN {"APPROVED", "PAID", "REJECTED"}), 0)
+            formatString: 0.00%
+
+        measure 'Total Policies' = DISTINCTCOUNT(dim_policy[policy_id])
+            formatString: #,##0
+
+        measure 'Claimed Amount' = SUM(fact_claims[claim_amount])
+            formatString: #,##0.00
+
+        measure 'Approved Amount' = SUM(fact_claims[approved_amount])
+            formatString: #,##0.00
+
+        measure 'Paid Amount' = SUM(fact_claims[paid_amount])
+            formatString: #,##0.00
+
+        measure 'Average Claim' = DIVIDE(SUM(fact_claims[claim_amount]), COUNTROWS(fact_claims), 0)
+            formatString: #,##0.00
+
+        measure 'Paid-to-Claimed %' = DIVIDE(SUM(fact_claims[paid_amount]), SUM(fact_claims[claim_amount]), 0)
+            formatString: 0.00%

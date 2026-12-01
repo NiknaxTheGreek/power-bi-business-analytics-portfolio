@@ -1,0 +1,25 @@
+
+EVALUATE
+ROW(
+    "All 16 Measures Numeric",
+        ISNUMBER([Total Claims]) &&
+        ISNUMBER([Submitted Claims]) &&
+        ISNUMBER([Assessed Claims]) &&
+        ISNUMBER([Approved Claims]) &&
+        ISNUMBER([Paid Claims]) &&
+        ISNUMBER([Rejected Claims]) &&
+        ISNUMBER([Pending Claims]) &&
+        ISNUMBER([Successful Claims]) &&
+        ISNUMBER([Resolved Claims]) &&
+        ISNUMBER([Approval Rate]) &&
+        ISNUMBER([Total Policies]) &&
+        ISNUMBER([Claimed Amount]) &&
+        ISNUMBER([Approved Amount]) &&
+        ISNUMBER([Paid Amount]) &&
+        ISNUMBER([Average Claim]) &&
+        ISNUMBER([Paid-to-Claimed %]),
+
+    "Total Claims", [Total Claims],
+    "Claimed Amount", [Claimed Amount],
+    "Approval Rate", [Approval Rate]
+)

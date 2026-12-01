@@ -1,0 +1,126 @@
+table dim_policy
+	lineageTag: be2c7624-6d91-4c2f-98e6-d6a90c3eebe1
+
+	column policy_id
+		dataType: string
+		lineageTag: c49d97b5-505e-4f33-8ec9-3dc61183de7e
+		summarizeBy: none
+		sourceColumn: policy_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: b622d758-4f07-4d9f-8512-5a29fda28bb8
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pet_id
+		dataType: string
+		lineageTag: 3c505f26-f991-47c6-9555-46b68e7efb24
+		summarizeBy: none
+		sourceColumn: pet_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column plan_type
+		dataType: string
+		lineageTag: e52c8688-8c14-427e-9b7f-c9e335924de7
+		summarizeBy: none
+		sourceColumn: plan_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column policy_status
+		dataType: string
+		lineageTag: 24b2438a-0b8e-4897-87ee-85e7298964b0
+		summarizeBy: none
+		sourceColumn: policy_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a59b0c04-9d48-407d-8a50-7cbd0a40355b
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: 51230fe6-4d10-48e4-bb16-8f3d6482efa5
+			defaultHierarchy: LocalDateTable_26a7d477-a970-4d47-90e9-cd7efa20450d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f923fe29-d819-4ccb-98df-26c3b9306bd3
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 18e44844-6612-4b1d-8779-427c12470cfb
+			defaultHierarchy: LocalDateTable_ff962dee-8ae6-469c-8aaa-56ce824cdef5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column monthly_premium
+		dataType: decimal
+		formatString: "R"#,0.###############;-"R"#,0.###############;"R"#,0.###############
+		lineageTag: ece6ba9f-fe59-49ae-a23a-c11d4bf0c2d7
+		summarizeBy: sum
+		sourceColumn: monthly_premium
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ZA"}
+
+	column province
+		dataType: string
+		lineageTag: af6944ab-cf23-4d0b-b8ef-c659ce2ce320
+		summarizeBy: none
+		sourceColumn: province
+
+		annotation SummarizationSetBy = Automatic
+
+	column species
+		dataType: string
+		lineageTag: 7c2c03ce-baca-4cbd-b1fa-0ea49c5dd287
+		summarizeBy: none
+		sourceColumn: species
+
+		annotation SummarizationSetBy = Automatic
+
+	column breed
+		dataType: string
+		lineageTag: 35ed56cb-a200-44dc-b496-e39f8686fc68
+		summarizeBy: none
+		sourceColumn: breed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_policy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\BI_Portfolio_Data\dim_policy.csv"),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"policy_id", type text}, {"customer_id", type text}, {"pet_id", type text}, {"plan_type", type text}, {"policy_status", type text}, {"start_date", type date}, {"end_date", type date}, {"monthly_premium", type text}, {"province", type text}, {"species", type text}, {"breed", type text}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"monthly_premium", Currency.Type}}, "en-US"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type with Locale",{{"end_date", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

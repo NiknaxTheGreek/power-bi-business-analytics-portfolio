@@ -1,0 +1,184 @@
+table fact_claims
+	lineageTag: a76fb6fc-f392-4acb-95e3-b525fdde341f
+
+	measure 'Total Claims' = COUNTROWS(fact_claims)
+		formatString: #,##0
+		lineageTag: 88b6728e-8284-4aa4-864e-3fcacd774582
+
+	measure 'Submitted Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] = "SUBMITTED")
+		formatString: #,##0
+		lineageTag: 3a34f2b5-80e7-4350-ae62-5255360b586c
+
+	measure 'Assessed Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] = "ASSESSED")
+		formatString: #,##0
+		lineageTag: 87125718-1330-41ba-8c85-2f5e633dd16d
+
+	measure 'Approved Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] = "APPROVED")
+		formatString: #,##0
+		lineageTag: 2282f1ee-1ee8-4bf0-9241-edffb86b1905
+
+	measure 'Paid Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] = "PAID")
+		formatString: #,##0
+		lineageTag: 27abe4d9-9dfb-4206-bf03-9e25f3243fee
+
+	measure 'Rejected Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] = "REJECTED")
+		formatString: #,##0
+		lineageTag: 28e4b1a3-eca5-4c7e-8a51-55de54aaab3e
+
+	measure 'Pending Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] IN {"SUBMITTED", "ASSESSED"})
+		formatString: #,##0
+		lineageTag: ec3b29bb-dbe1-43ab-8432-ef153ce6da40
+
+	measure 'Successful Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] IN {"APPROVED", "PAID"})
+		formatString: #,##0
+		lineageTag: 7cf9cc60-9514-43bc-8823-c7fcfc0f1908
+
+	measure 'Resolved Claims' = CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] IN {"APPROVED", "PAID", "REJECTED"})
+		formatString: #,##0
+		lineageTag: 05dfa241-8cb0-49ac-95b1-258f08bd523c
+
+	measure 'Approval Rate' = DIVIDE(CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] IN {"APPROVED", "PAID"}), CALCULATE(COUNTROWS(fact_claims), fact_claims[claim_status] IN {"APPROVED", "PAID", "REJECTED"}), 0)
+		formatString: 0.00%
+		lineageTag: 552156d8-8f2a-489d-aca1-a95430a80029
+
+	measure 'Total Policies' = DISTINCTCOUNT(dim_policy[policy_id])
+		formatString: #,##0
+		lineageTag: 90743d86-5d94-4402-9c0d-7a31810fedbf
+
+	measure 'Claimed Amount' = SUM(fact_claims[claim_amount])
+		formatString: #,##0.00
+		lineageTag: 7093e7c3-3508-451c-a48d-4c403862797d
+
+	measure 'Approved Amount' = SUM(fact_claims[approved_amount])
+		formatString: #,##0.00
+		lineageTag: c2c8021b-ee2c-4077-bf26-6d25565784dd
+
+	measure 'Paid Amount' = SUM(fact_claims[paid_amount])
+		formatString: #,##0.00
+		lineageTag: 41785d5f-9bdd-4014-a2f5-5fcc0c0675cd
+
+	measure 'Average Claim' = DIVIDE(SUM(fact_claims[claim_amount]), COUNTROWS(fact_claims), 0)
+		formatString: #,##0.00
+		lineageTag: f1fe3d5e-3110-4c76-914e-763ef7aefdea
+
+	measure 'Paid-to-Claimed %' = DIVIDE(SUM(fact_claims[paid_amount]), SUM(fact_claims[claim_amount]), 0)
+		formatString: 0.00%
+		lineageTag: ce5ebd1a-e806-43c2-a2eb-0eae1d892279
+
+	column claim_id
+		dataType: string
+		lineageTag: e72883e3-0869-4858-9abd-3001ba4149f1
+		summarizeBy: none
+		sourceColumn: claim_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column policy_id
+		dataType: string
+		lineageTag: 6d522063-980b-4b98-87a3-2b58d95cc88a
+		summarizeBy: none
+		sourceColumn: policy_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column claim_type
+		dataType: string
+		lineageTag: 63685118-1da1-4afa-b6d2-f94b3dda4696
+		summarizeBy: none
+		sourceColumn: claim_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column claim_status
+		dataType: string
+		lineageTag: 6bf98383-8aa9-420b-90f6-f058655a7b58
+		summarizeBy: none
+		sourceColumn: claim_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column claim_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 75a130df-5d76-445d-8285-233eb54e0cbf
+		summarizeBy: none
+		sourceColumn: claim_date
+
+		variation Variation
+			isDefault
+			relationship: 0d4d3e42-31e3-4edf-80a1-cc2cce584410
+			defaultHierarchy: LocalDateTable_0d3bbb66-c23c-4dbd-8d5a-e725b20cc6b5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column claim_amount
+		dataType: decimal
+		formatString: "R"#,0.###############;-"R"#,0.###############;"R"#,0.###############
+		lineageTag: 9924ad6f-6f26-415a-8852-064fbbc24d86
+		summarizeBy: sum
+		sourceColumn: claim_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ZA"}
+
+	column approved_amount
+		dataType: decimal
+		formatString: "R"#,0.###############;-"R"#,0.###############;"R"#,0.###############
+		lineageTag: 9fb4e8ca-2361-40a4-b10f-6f1d1dfd2ceb
+		summarizeBy: sum
+		sourceColumn: approved_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ZA"}
+
+	column paid_amount
+		dataType: decimal
+		formatString: "R"#,0.###############;-"R"#,0.###############;"R"#,0.###############
+		lineageTag: 4067b13a-6761-4990-8e0c-1a0a12e964b8
+		summarizeBy: sum
+		sourceColumn: paid_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ZA"}
+
+	column latest_payment_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fff74e78-48f8-4822-80c9-35876a2e295f
+		summarizeBy: none
+		sourceColumn: latest_payment_date
+
+		variation Variation
+			isDefault
+			relationship: 18a0b778-8bf3-4625-b22d-c157cae27534
+			defaultHierarchy: LocalDateTable_f328aa81-520d-4cbc-b92d-8e0f1c4611f9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Claim Month' = FORMAT(fact_claims[claim_date], "yyyy-MM")
+		dataType: string
+		lineageTag: 36218ce6-3ab0-4e72-aff1-78f454636996
+		summarizeBy: none
+
+	partition fact_claims = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\BI_Portfolio_Data\fact_claims.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Promoted Headers", {{"claim_amount", Currency.Type}, {"approved_amount", Currency.Type}, {"paid_amount", Currency.Type}}, "en-US"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Changed Type with Locale",{{"claim_date", type date}, {"latest_payment_date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

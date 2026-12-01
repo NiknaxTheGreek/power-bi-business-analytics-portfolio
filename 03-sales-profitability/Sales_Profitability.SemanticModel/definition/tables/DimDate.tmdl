@@ -1,0 +1,249 @@
+table DimDate
+	lineageTag: eb16a03c-ed3b-4e84-8c7e-637997668b04
+	dataCategory: Time
+
+	measure 'Previous Month Sales' = ```
+			VAR Period = SELECTEDVALUE(DimDate[Year-Month])
+			RETURN
+			    IF(
+			        NOT ISBLANK(Period),
+			        VAR PriorPeriod = FORMAT(EDATE(MIN(DimDate[Date]), -1), "yyyy-MM")
+			        RETURN CALCULATE([Total Sales], REMOVEFILTERS(DimDate), DimDate[Year-Month] = PriorPeriod)
+			    )
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: 7d71048b-cfee-4660-b51b-d0306b314da1
+
+
+	measure 'MoM Sales Growth %' = ```
+			
+			VAR PreviousSales = [Previous Month Sales]
+			RETURN
+			    IF(
+			        NOT HASONEVALUE(DimDate[Year-Month]) || ISBLANK(PreviousSales),
+			        BLANK(),
+			        DIVIDE(
+			            [Total Sales] - PreviousSales,
+			            PreviousSales
+			        )
+			    )
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e7a3fcc5-047c-4c52-8a47-413b509e8ff2
+
+
+	measure 'Previous Month Profit' = ```
+			VAR Period = SELECTEDVALUE(DimDate[Year-Month])
+			RETURN
+			    IF(
+			        NOT ISBLANK(Period),
+			        VAR PriorPeriod = FORMAT(EDATE(MIN(DimDate[Date]), -1), "yyyy-MM")
+			        RETURN CALCULATE([Total Profit], REMOVEFILTERS(DimDate), DimDate[Year-Month] = PriorPeriod)
+			    )
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: 62824b88-e14a-4290-bc6b-d61f48508fdf
+
+
+	measure 'MoM Profit Growth %' = ```
+			
+			VAR PreviousProfit = [Previous Month Profit]
+			RETURN
+			    IF(
+			        NOT HASONEVALUE(DimDate[Year-Month]) || ISBLANK(PreviousProfit),
+			        BLANK(),
+			        DIVIDE(
+			            [Total Profit] - PreviousProfit,
+			            ABS(PreviousProfit)
+			        )
+			    )
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0208c3b3-fdd0-4041-8741-eef164011d03
+
+
+	measure 'COGS as % of Sales' = ```
+			
+			DIVIDE(
+			    [Total COGS],
+			    [Total Sales]
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 228d9d23-e1a0-4efe-bd45-83dd2d3b1d1f
+
+
+	measure 'Profit per Unit' = ```
+			
+			DIVIDE(
+			    [Total Profit],
+			    [Total Units Sold]
+			)
+			
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: c57e0d1c-89d0-4221-a8bb-f77409e2b75f
+
+
+	measure 'Sales per Unit' = ```
+			
+			DIVIDE(
+			    [Total Sales],
+			    [Total Units Sold]
+			)
+			
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: 821b75a1-3b7a-4191-8363-4f79f1fef496
+
+
+	measure 'Previous Year Sales' = ```
+			VAR Period = SELECTEDVALUE(DimDate[Year-Month])
+			RETURN
+			    IF(
+			        NOT ISBLANK(Period),
+			        VAR PriorPeriod = FORMAT(EDATE(MIN(DimDate[Date]), -12), "yyyy-MM")
+			        RETURN CALCULATE([Total Sales], REMOVEFILTERS(DimDate), DimDate[Year-Month] = PriorPeriod)
+			    )
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: 0dbebfbd-0b1d-41d4-86ff-62a45cfb2ee3
+
+
+	measure 'YoY Sales Growth %' = ```
+			
+			VAR PreviousSales = [Previous Year Sales]
+			RETURN
+			    IF(
+			        NOT HASONEVALUE(DimDate[Year-Month]) || ISBLANK(PreviousSales),
+			        BLANK(),
+			        DIVIDE(
+			            [Total Sales] - PreviousSales,
+			            PreviousSales
+			        )
+			    )
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a7e612a1-1723-4933-8724-13b293287657
+
+
+	measure 'YTD Sales' = ```
+			
+			CALCULATE(
+			    [Total Sales],
+			    DATESYTD(DimDate[Date])
+			)
+			
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: 568c9f88-006d-4c11-a20d-4b442c9d544f
+
+
+	measure 'YTD Profit' = ```
+			
+			CALCULATE(
+			    [Total Profit],
+			    DATESYTD(DimDate[Date])
+			)
+			
+			```
+		formatString: "$"#,##0.00;("$"#,##0.00);"$"0.00
+		lineageTag: 2299d8bc-2a9d-4d7a-afd5-cbe48b432b8b
+
+
+	measure 'Loss-Making Records' = ```
+			
+			COUNTROWS(
+			    FILTER(
+			        financials,
+			        financials[Profit] < 0
+			    )
+			)
+			
+			```
+		formatString: #,##0
+		lineageTag: cd037836-d45f-45d8-80c1-ea7658aeb189
+
+	measure 'Loss-Making Record Rate %' = ```
+			
+			DIVIDE(
+			    [Loss-Making Records],
+			    COUNTROWS(financials)
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fc0ce829-916f-4fed-b704-f261404c0bba
+
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: d64f2ec0-da11-442b-8179-720fd20b1d0e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = ```
+			YEAR(DimDate[Date])
+			
+			```
+		formatString: 0
+		lineageTag: ed40e06f-cbc3-4a0b-9f92-5dae5b1f0a02
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = ```
+			
+			MONTH(DimDate[Date])
+			
+			```
+		formatString: 0
+		lineageTag: 24de5ca8-6e37-4d30-93c2-baefedebda68
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = ```
+			
+			FORMAT(DimDate[Date], "MMMM", "en-US")
+			
+			```
+		lineageTag: b59f96f9-9a8c-4391-a2b5-a147b1cd9078
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month = ```
+			
+			FORMAT(DimDate[Date], "yyyy-MM")
+			
+			```
+		lineageTag: 6b03217c-2880-453c-ae28-0abe4ae51420
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source = ```
+				
+				VAR StartDate =
+				    DATE(YEAR(MIN(financials[Date])), 1, 1)
+				VAR EndDate =
+				    DATE(YEAR(MAX(financials[Date])), 12, 31)
+				RETURN
+				    CALENDAR(StartDate, EndDate)
+				
+				```
+
+	annotation PBI_Id = afbaac292cde4cbc9c921bf22b06225f
+
