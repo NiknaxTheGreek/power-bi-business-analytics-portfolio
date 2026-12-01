@@ -1,39 +1,39 @@
-# Insurance Claims | Operations & Financial Progression
+# Insurance Claims — Lifecycle & Payment Visibility
 
-**Business decision:** Where does claims work accumulate, and how much value has moved from requests to approval and payment?
+**Decision:** Reconcile claims approved but not recorded as paid. Confirm the timing rules before calling any payment overdue.
 
-**[Open both interactive HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/insurance-claims-operations.html)** · [Native Power BI project](Insurance_Pets.pbip) · [Four-page report](reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf) · [Original Power BI screenshots](screenshots/) · [Portfolio home](../README.md)
+**[Read the four-page report](reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf)** · [Open both HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/insurance-claims-operations.html) · [Native Power BI project](Insurance_Pets.pbip) · [Power BI screenshots](screenshots/) · [Portfolio home](../README.md)
 
-## The problem
+## The business question
 
-Claims operations need to measure throughput and status backlogs. Finance needs separate measures for the amounts claimed, approved and paid. One number cannot represent all three.
+How many claims have reached a decision? Where is work still pending? What do requested, approved and paid amounts actually represent?
 
-This project uses **synthetic insurance data**. It includes **1,543 claims** across **751 policies**.
+This independent case study uses **synthetic pet-insurance data**. It does not describe a real insurer.
+
+## What the report establishes
+
+**Claim status:** There are **1,543 claims** across **751 policies**. **308** remain in SUBMITTED or ASSESSED statuses. **1,235 (80.04%)** are resolved. Of those, **1,082 (87.61%)** have APPROVED or PAID outcomes.
+
+**Financial progression:** The source records **14.18 million requested**, **8.14 million approved** and **5.18 million paid** in *unspecified source currency units*. The report prints an **R** symbol, but the synthetic data do **not** establish ZAR.
+
+**The payment bridge:** The **2,964,421.75** difference between approved and paid amounts matches the approved amounts on **410 claims currently marked APPROVED**. It is a reconciliation category—not proof of delay, outstanding debt or a missed settlement deadline.
+
+**Plan comparison:** The synthetic approval rates are **89.50% for Core**, **88.34% for Accident** and **85.25% for Comprehensive**. These differences do not establish real differences in plan quality.
+
+## Recommended decisions
+
+**First:** Reconcile APPROVED-stage records with actual payment evidence. Add approval dates, due dates and reliable event histories.
+
+**Next:** Publish clear definitions of submitted, assessed, approved, rejected, paid and resolved. Keep the denominator of each KPI visible.
+
+**Then:** Add payment-date reporting and policy exposure before using trends to assess operations. Current monthly sums use **claim date**, not settlement date.
 
 ## What I built
 
-One Power BI report with two connected pages: **Claims Executive Overview** and **Financial Analysis**. The first tracks statuses, resolution, policy-plan composition and monthly workload. The second compares claimed, approved and paid amounts by plan, type and recorded month.
+One native Power BI project with **two connected pages**: Claims Executive Overview and Financial Analysis. One monitors claim statuses and plan composition. The other compares requested, approved and paid amounts.
 
-Selecting a plan or claim status filters or cross-highlights related measures. The screenshot folder contains **two complete dashboard views** and **two selection examples**. The HTML link provides a separate browser implementation.
+Selecting a plan, type or status filters or cross-highlights related visuals. The [screenshot collection](screenshots/) contains **two baseline report pages and two selected states**. The HTML dashboards are an independent browser reproduction.
 
-## Findings that matter
+**Technical assets:** [Power BI project](Insurance_Pets.pbip) · [Claims table](data/fact_claims.csv) · [Policy table](data/dim_policy.csv) · [Source notes](data/README.md) · [Metric dictionary](../docs/METRICS_AND_ASSUMPTIONS.md)
 
-**Resolution is not approval.** **1,235 claims (80.04%)** are in resolved statuses. **1,082 of these (87.61%)** are approved or paid. The denominators differ.
-
-**Financial progression is not profitability.** The portfolio has **14.18M** in claimed amounts, **8.14M** approved and **5.18M** paid. The source does not define a currency. Paid-to-claimed is not an insurer's loss ratio or a profit margin.
-
-**Date context matters.** Financial comparisons use the **claim month**, not payment date. Four synthetic records fall in December 2026, after the 1 December review date.
-
-## Recommended decision
-
-Track the resolved backlog and investigate approved claims without recorded payments. Validate the underlying payment timing rules before calling claims overdue. Compare workload and payment progression by plan and claim type.
-
-## Data, measures and limitations
-
-- **Sources:** [Claims](data/fact_claims.csv) and [Policies](data/dim_policy.csv); see [data provenance](data/README.md).
-- **Approval rate:** (APPROVED + PAID) ÷ (APPROVED + PAID + REJECTED).
-- **Resolution rate:** (APPROVED + PAID + REJECTED) ÷ all claims.
-- **Limits:** Synthetic observations, undocumented currency and no validated insurer-level commercial outcomes.
-- **Details:** [Metric definitions](../docs/METRICS_AND_ASSUMPTIONS.md) and [validation record](../VALIDATION.md).
-
-**Open the editable project:** Download the **complete** repository. The `.pbip` file requires its matching report and model folders. See [SETUP.md](../SETUP.md).
+**Limitations:** Synthetic statuses are snapshots, not real process histories. No approval timestamps, contractual due dates, earned premiums or validated currency. The report also contains future-dated synthetic claims relative to its November 2026 report date. See [validation notes](../VALIDATION.md) and [setup](../SETUP.md).
