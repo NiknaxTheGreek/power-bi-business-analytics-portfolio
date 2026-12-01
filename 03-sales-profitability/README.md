@@ -1,5 +1,10 @@
 # 03 — Sales & Profitability
 
+**[Open the complete 2-page HTML dashboard set](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html)** · [Original Power BI project (.pbip)](Sales_Profitability.pbip)
+
+*The HTML dashboard is an independent browser reproduction. The Power BI project contains the native report.*
+
+
 **Business question:** Where do sales generate profit, and where do costs or discounts put margins under pressure?
 
 Management cannot judge performance from revenue alone. It needs to compare sales with costs, discounts, and profit across products, countries, and customer segments.
