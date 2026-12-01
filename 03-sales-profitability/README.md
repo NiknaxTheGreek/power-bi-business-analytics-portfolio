@@ -44,6 +44,6 @@ The native report moves from **Executive Sales Overview** to **Profitability Ana
 
 [Explore both HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html) · [Native Power BI project](Sales_Profitability.pbip) · [Four-page analytical PDF](reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf) · [Source workbook](data/Financial%20Sample.xlsx)
 
-The HTML dashboard is a separate implementation. The PDF is a Checkpoint 2 draft. See [source information](data/README.md), [metric definitions](../docs/METRICS_AND_ASSUMPTIONS.md), [setup](../SETUP.md) and [validation](../VALIDATION.md).
+The HTML dashboard is a separate implementation. See [source information](data/README.md), [metric definitions](../docs/METRICS_AND_ASSUMPTIONS.md), [setup](../SETUP.md) and [validation](../VALIDATION.md).
 
 [Back to the portfolio](../README.md)
