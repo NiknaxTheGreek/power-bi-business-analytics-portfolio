@@ -1,5 +1,10 @@
 # 01 — Term Deposit Marketing
 
+**[Open the complete 4-page HTML dashboard set](https://bi-portfolio-dashboard-previews.vercel.app/term-deposit-marketing.html)** · [Original Power BI project (.pbip)](MarketingContacts.pbip)
+
+*The HTML dashboard is an independent browser reproduction. The Power BI project contains the native report.*
+
+
 **Business question:** Which outreach patterns are associated with subscriptions, and how reliable are the comparisons?
 
 Marketing teams need to track conversion. They also need to see who was contacted, through which channel, and how often.
