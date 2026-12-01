@@ -1,51 +1,70 @@
-# Pet Insurance Claims Operations
+# 02 — Pet Insurance Claims Operations
 
-## Business purpose
+**Business question:** How many claims are moving through the process, and how much value has been approved or paid?
 
-An insurer needs to monitor both the claims-service pipeline and the financial value moving through it. This report separates claim counts and statuses from claimed, approved, and paid amounts, then breaks those measures down by month, policy plan, and claim type. Operations teams can use it to investigate workload, turnaround, approval patterns, and settlement progress; finance teams can use it to review exposure and payment progress.
+An insurer needs to monitor claim volumes and outcomes. Operations teams watch the workload. Finance teams track amounts claimed, approved, and paid.
 
-This project uses synthetic claims and policy data. The full dataset contains **1,543 claims** and **751 policies**.
+This case uses **synthetic data**. It covers **1,543 claims** across **751 policies**.
 
-## Report pages
+[Read the four-page analytical report](reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf) · [Back to the portfolio](../README.md)
 
-### 1. Claims Executive Overview
+## What the dashboards show
 
-Cards summarize total, pending, resolved, successful, and rejected claims, total policies, and the approval rate. The monthly line chart compares claims received with claims in paid status. The plan chart shows claim-status mix across Accident, Comprehensive, and Core plans; the donut gives the overall status distribution.
+### Page 1 — Claims Executive Overview
 
-The measures intentionally answer different questions: **1,235 claims are resolved** (80.04% of all claims), while **87.61% is the approval rate among resolved decisions**. “Successful” and “resolved” should not be treated as synonyms. Selecting a status or plan changes the visible context in linked visuals; use the baseline screenshot for portfolio-wide totals and the selection screenshot to see the interaction.
+**Where are claims in the process?** KPI cards show submitted, assessed, approved, paid, rejected, pending, successful, and resolved counts.
+
+A monthly trend compares total claims with claims in paid status. Plan and status charts show how workloads differ across **Accident**, **Comprehensive**, and **Core** plans.
 
 ![Claims Executive Overview](screenshots/01-claims-executive-overview.png)
 
-![Claims Executive Overview selection example](screenshots/01-claims-executive-overview-selection.png)
+**Try a selection.** Click a plan or status. The linked measures and charts update or cross-highlight that group.
 
-### 2. Financial Analysis
+![Claims Executive Overview — selected category](screenshots/01-claims-executive-overview-selection.png)
 
-The cards show about **$14.18M claimed**, **$8.14M approved**, **$5.18M paid**, an average claim of about **$9.19K**, **672 paid claims**, and a **36.50% paid-to-claimed ratio**. Trend and comparison visuals show claimed versus paid amounts by claim month and by plan; a second comparison breaks claimed, approved, and paid amounts down by claim type.
+**Read the rates carefully.** **1,235 claims are resolved**, or **80.04%** of all claims. The **87.61% approval rate** uses resolved claims as its denominator. Those two percentages answer different questions.
 
-These measures describe financial progression through the claim lifecycle. Paid-to-claimed is not profit or loss ratio: it compares paid value with submitted claimed value. Amounts grouped by **claim month** are not a payment-date cash-flow series, so they should not be read as the exact timing of cash leaving the business. The captured selection example shows the report recalculating for a chosen category while other visuals may cross-highlight according to their interaction settings.
+### Page 2 — Financial Analysis
 
-![Pet Insurance Financial Analysis](screenshots/02-financial-analysis.png)
+**How does claim value move through the process?** The dashboard compares **14.18 million claimed**, **8.14 million approved**, and **5.18 million paid**, in source-data units.
 
-![Pet Insurance Financial Analysis selection example](screenshots/02-financial-analysis-selection.png)
+Cards also show **672 paid-status claims** and the average claim value. Charts compare months, plans, and claim types.
 
-## Interactions
+![Financial Analysis](screenshots/02-financial-analysis.png)
 
-Selecting a plan, claim type, status, or month changes the filter context for related visuals. Depending on the visual interaction, Power BI may filter an entire visual or highlight the selected portion while retaining the overall context. KPI changes describe the selected view; they do not alter the data. Clear the selection to return to the full portfolio of claims.
+**Try a selection.** Choose a plan, claim type, or month. The relevant amounts and distributions update to reflect the selection.
 
-## Data note
+![Financial Analysis — selected category](screenshots/02-financial-analysis-selection.png)
 
-The source is synthetic, not a live insurer portfolio. Its date range extends into 2026, including four synthetic December 2026 claims after the 1 December 2026 review date. Currency is not specified in the source; displayed currency amounts should be treated as dataset units until a business currency is formally assigned.
+**Do not confuse progress with profit.** The **36.50% paid-to-claimed ratio** compares paid amounts with submitted claimed amounts. It is not a profit margin or an insurance loss ratio.
 
-## Files
+## What the evidence means
 
-- `Insurance_Pets.pbip` — Power BI project entry point.
-- `Insurance_Pets.Report/` and `Insurance_Pets.SemanticModel/` — native report and model definitions; keep them beside the `.pbip` file.
-- `data/fact_claims.csv` and `data/dim_policy.csv` — included reporting sources. The PBIP model reads these two CSVs; the project does not require a DuckDB database.
-- `screenshots/` — both dashboard pages and captured selection states, cropped to the report canvas.
+**For operations:** Monitor the backlog, resolved claims, and differences between plans. A high total claim count alone does not reveal where work is accumulating.
 
-For setup, dataset cautions, and portfolio-wide interpretation, see the [portfolio README](../README.md).
+**For finance:** Compare claimed, approved, and paid amounts. Keep the three measures separate when discussing outstanding work or payment progress.
 
+**For management:** Use the dashboard to investigate differences before changing procedures. The sample is synthetic, so it does not establish actual insurer performance.
 
-## Analytical report
+## How interaction works
 
-[Read the four-page data analyst report (PDF)](reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf). This is the reviewed Checkpoint 2 analytical draft; it is included as-is pending final Power BI reconciliation.
+Selecting a category filters or cross-highlights related visuals. The cards show the selected context, while the underlying claims remain unchanged.
+
+Clear the selection to restore the full dataset.
+
+## Data notes
+
+The source does **not identify a currency**. Treat monetary values as source-data units, even where a report visual shows a currency symbol.
+
+Monthly payment comparisons use **claim month**, not payment date. They cannot be read as a cash-flow timeline.
+
+The synthetic data include four December 2026 claims dated after the **1 December 2026** review date.
+
+## Project files
+
+- **[Power BI project](Insurance_Pets.pbip)** — native report and model, with `Insurance_Pets.Report/` and `Insurance_Pets.SemanticModel/`.
+- **[Claims data](data/fact_claims.csv)** and **[policy data](data/dim_policy.csv)** — inputs used by the model.
+- **[Analysis report](reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf)** — four-page Checkpoint 2 draft, pending final Desktop reconciliation.
+- **`screenshots/`** — both dashboards and captured selection states.
+
+See [setup instructions](../SETUP.md) and [validation notes](../VALIDATION.md).
