@@ -46,6 +46,6 @@ Reconcile approved-but-not-paid-status claims against actual payment records. Ad
 
 [Explore both HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/insurance-claims-operations.html) · [Native Power BI project](Insurance_Pets.pbip) · [Four-page analytical PDF](reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf) · [Claims CSV](data/fact_claims.csv) · [Policy CSV](data/dim_policy.csv)
 
-The HTML version is an independent implementation. The PDF remains a Checkpoint 2 draft and uses an `R` symbol as an unverified presentation assumption. See [metric definitions](../docs/METRICS_AND_ASSUMPTIONS.md), [setup](../SETUP.md) and [validation](../VALIDATION.md).
+The HTML version is an independent implementation. The PDF displays an `R` symbol, but the source does not establish a currency. See [metric definitions](../docs/METRICS_AND_ASSUMPTIONS.md), [setup](../SETUP.md) and [validation](../VALIDATION.md).
 
 [Back to the portfolio](../README.md)
