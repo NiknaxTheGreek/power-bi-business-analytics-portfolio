@@ -1,0 +1,22 @@
+name: Portfolio quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source totals, project assets and local documentation links
+        run: python scripts/validate_portfolio.py
+      - name: Verify browser script syntax
+        run: node --check web/app.js

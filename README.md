@@ -1,61 +1,51 @@
 # Power BI Portfolio
 
-**Three business intelligence case studies. Eight dashboard pages. Three analytical reports.**
+**Three business cases · Eight Power BI dashboard pages · Three analytical reports**
 
-I use Power BI, Power Query and DAX to turn raw data into clear business questions, measurable findings and practical recommendations. This portfolio covers three different business functions: marketing, insurance operations and financial performance.
+I build business intelligence reports that connect data to decisions. These case studies cover marketing conversion, insurance claims operations and sales profitability.
 
-Each case includes an **interactive HTML dashboard set**, the **original editable Power BI project**, and a **four-page analytical report**.
+Each case has a **complete interactive HTML dashboard set**, an **editable Power BI project**, and a **four-page business report**. The dashboard screenshots are grouped in the respective project folders, not repeated here.
 
----
+## Case studies
 
-## 01 · Bank Marketing
+### 01 · Term Deposit Marketing
 
-**Business problem.** Which customer segments and contact strategies are associated with term-deposit subscriptions? Can we trust the channel data before acting on the results?
+**The question.** Which outreach patterns are linked to subscriptions, and can the channel data support reliable decisions?
 
-The historical dataset contains **40,000 contact records** and **2,896 subscriptions**. The observed conversion rate is **7.24%**. Cellular contacts perform better in aggregate, but **31.9% of channels are unclassified**. This is a material data-quality concern.
+The campaign records **40,000 contacts**, **2,896 subscriptions** and **7.24% conversion**. Yet **31.9% of channel values are unknown**. Improving classification is the first recommendation. Contact-frequency and call-duration patterns need controlled evaluation before any policy changes.
 
-The four dashboards cover the overall campaign, customer segmentation, contact frequency and call duration. They support investigation, not causal claims.
+**[Explore the four HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/term-deposit-marketing.html)** · [Power BI project](01-bank-marketing/MarketingContacts.pbip) · [Business report](01-bank-marketing/reports/Bank_Marketing_Analysis_Report_Checkpoint2_Draft.pdf) · [Case study](01-bank-marketing/README.md)
 
-**[Open all four interactive HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/term-deposit-marketing.html)** · [Power BI project (.pbip)](01-bank-marketing/MarketingContacts.pbip) · [Analysis report (PDF)](01-bank-marketing/reports/Bank_Marketing_Analysis_Report_Checkpoint2_Draft.pdf) · [Project details](01-bank-marketing/README.md)
+### 02 · Insurance Claims Operations
 
----
+**The question.** How are claims progressing, and how do claimed, approved and paid values compare?
 
-## 02 · Insurance Claims
+This **synthetic** insurance portfolio contains **1,543 claims** and **751 policies**. **80.04%** of claims are resolved. **87.61%** of resolved claims have approved or paid outcomes. The dashboards separate workload tracking from financial progression.
 
-**Business problem.** Where are claims in the processing pipeline? How do requested, approved and paid amounts compare?
+**[Explore the two HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/insurance-claims-operations.html)** · [Power BI project](02-insurance-claims/Insurance_Pets.pbip) · [Business report](02-insurance-claims/reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf) · [Case study](02-insurance-claims/README.md)
 
-The synthetic dataset contains **1,543 claims** and **751 policies**. **80.04%** of claims are resolved. Among resolved claims, **87.61%** are approved or paid. These measures use different denominators.
+### 03 · Sales & Profitability
 
-The two dashboards track operational workload and financial progression. Selecting a plan or claim type updates the corresponding view.
+**The question.** Which segments generate profit, and where do cost and discount patterns require attention?
 
-**[Open both interactive HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/insurance-claims-operations.html)** · [Power BI project (.pbip)](02-insurance-claims/Insurance_Pets.pbip) · [Analysis report (PDF)](02-insurance-claims/reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf) · [Project details](02-insurance-claims/README.md)
+Microsoft's Financial Sample records **$118.73M in sales** and **$16.89M in profit**. Margin is **14.23%**. The Enterprise segment records an aggregate **$614.5K loss**. That finding supports a focused commercial review, not an automatic company-wide discount change.
 
----
+**[Explore the two HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html)** · [Power BI project](03-sales-profitability/Sales_Profitability.pbip) · [Business report](03-sales-profitability/reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf) · [Case study](03-sales-profitability/README.md)
 
-## 03 · Sales & Profitability
+## How to explore
 
-**Business problem.** Which segments generate sustainable profit? Where do costs, discounts and product mix require investigation?
+**In a browser:** Open a linked HTML dashboard set. Select a bar, category or month to update the displayed analysis. These are independent browser implementations using source-derived data. They are **not embedded Power BI reports**.
 
-The Microsoft Financial Sample records **$118.73M in sales** and **$16.89M in profit**, a **14.23% margin**. Enterprise records an aggregate loss of approximately **$614.5K**. Its loss needs a closer look at costs and mix before any pricing decision.
+**In Power BI Desktop:** [Download the complete repository](https://github.com/NiknaxTheGreek/power-bi-portfolio/archive/refs/heads/main.zip), including each `.pbip` file and its accompanying report/model folders. Follow [setup instructions](SETUP.md). Selecting a visual filters or cross-highlights related measures; it never changes the source data.
 
-The two dashboards compare overall sales performance and profitability. Month, product and segment selections let reviewers examine different slices of the data.
+**For evidence:** Read the four-page reports and browse each project's original Power BI [screenshot collection](docs/REVIEW_GUIDE.md). The reports are **Checkpoint 2 analytical drafts**. Their limitations and validation status are stated explicitly.
 
-**[Open both interactive HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html)** · [Power BI project (.pbip)](03-sales-profitability/Sales_Profitability.pbip) · [Analysis report (PDF)](03-sales-profitability/reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf) · [Project details](03-sales-profitability/README.md)
+## Method and verification
 
----
+**Tools:** Power BI Desktop, Power Query, DAX, Power BI Project (`.pbip`/TMDL), Python, CSV and Excel.
 
-## How to review this portfolio
+The [metric dictionary](docs/METRICS_AND_ASSUMPTIONS.md) defines key measures. [Data provenance](docs/DATA_PROVENANCE.md) explains where the sources come from. The [review guide](docs/REVIEW_GUIDE.md) maps each dashboard to its business question.
 
-**Browser:** Start with the [combined HTML dashboard landing page](https://bi-portfolio-dashboard-previews.vercel.app/). The HTML dashboards are independent, data-driven reproductions. They are **not live embedded Power BI reports**.
+An automated [source-data validation script](scripts/validate_portfolio.py) checks control totals, report assets and local documentation links. [Desktop validation notes](VALIDATION.md) distinguish captured evidence from checks that still require Power BI Desktop.
 
-**Power BI Desktop:** Open the native `.pbip` projects to inspect their original report pages, data models and filter interactions. Follow [SETUP.md](SETUP.md) to configure local data paths.
-
-**Reports:** Read the four-page PDFs for the business question, evidence, limitations and recommended next steps. These are labelled Checkpoint 2 analytical drafts.
-
-**Screenshots:** Original Power BI screenshots and selected-filter examples remain inside the individual project folders. They are not substituted for the HTML implementations.
-
-**Validation:** Review [VALIDATION.md](VALIDATION.md) for control totals and remaining independent Desktop checks.
-
-These are portfolio case studies. The insurance dataset is synthetic. The other sources are historical or published samples. Results should not be interpreted as performance claims for a real client.
-
-**Nicholas Perikli · December 2026**
+**Author:** Nicholas Perikli · December 2026 · Independent portfolio case studies, not commissioned client work.
