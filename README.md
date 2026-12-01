@@ -1,91 +1,109 @@
-# Power BI Portfolio | Business Intelligence Case Studies
+# Power BI Portfolio | Three Business Intelligence Case Studies
 
-**Three end-to-end business intelligence projects · eight Power BI report pages · three analytical reports**
+**Bank Marketing · Insurance Claims · Sales & Profitability**
 
-This portfolio demonstrates how Power BI, Power Query, DAX, and business interpretation transform operational data into **clear decisions**, not just attractive charts. It contains three distinct case studies: bank marketing conversion, insurance claims operations, and financial sales/profitability.
+Businesses use dashboards to track performance, find problems, and decide what to investigate next.
 
-> **How to review:** Start with the dashboard previews below, read each project's 4-page decision-focused analytical report, then open the native Power BI project (`.pbip`) in Power BI Desktop to test filtering and drill-down interactions. Results are historical or synthetic case studies, not performance claims about a real client.
+This portfolio shows that process in three settings. Each project combines data preparation, Power BI modelling, interactive dashboards, and a concise analytical report.
 
-## At a glance
+**Inside:** 8 dashboard pages · 3 four-page reports · native, editable Power BI projects
 
-| Case study | Core business decision | Headline evidence | Skills demonstrated |
-|---|---|---|---|
-| **[01 · Bank Marketing](01-bank-marketing/README.md)** | Which contact and customer segments merit investigation before changing outreach? | **40,000** contact records · **2,896** subscriptions · **7.24%** conversion | Power Query groupings, DAX KPIs, segmentation, rates versus volumes, channel/data-quality analysis |
-| **[02 · Insurance Claims](02-insurance-claims/README.md)** | Where are claims in the lifecycle, and what is the financial progression from claimed to paid? | **1,543** claims · **751** policies · **87.61%** approval among resolved-status claims | Relationships, status classification, claims funnels, operational and financial reconciliation |
-| **[03 · Sales & Profitability](03-sales-profitability/README.md)** | Which products, countries and segments generate revenue without sustainable margin? | **$118.73M** sales · **$16.89M** profit · **14.23%** margin | Date model, DAX time comparisons, profit/margin logic, discount and segment analysis |
+## Explore the projects
 
-## Dashboard previews and interaction examples
+| Project | Business question | Headline results |
+|---|---|---|
+| **[01 · Bank Marketing](01-bank-marketing/README.md)** | Which outreach patterns deserve attention? | 40,000 contact records · 2,896 subscriptions · **7.24% conversion** |
+| **[02 · Insurance Claims](02-insurance-claims/README.md)** | Where are claims in the process, and how much has been paid? | 1,543 claims · 751 policies · **87.61% approval among resolved claims** |
+| **[03 · Sales & Profitability](03-sales-profitability/README.md)** | Where does revenue translate into profit—or fail to? | **$118.73M sales** · **$16.89M profit** · **14.23% margin** |
 
-Each Power BI page is captured as an actual report-canvas screenshot. The individual case study READMEs show **every page and a selected-filter example** demonstrating interactive KPI and visual changes.
+Each case follows the same approach: **business question → dashboard evidence → interpretation → recommended action**.
 
-### Bank Marketing — Campaign Overview
+## 01 — Bank Marketing
+
+A marketing team needs to know which contacts convert. It also needs to know whether the underlying data can support that comparison.
 
 ![Bank Marketing Campaign Overview](01-bank-marketing/screenshots/01-campaign-overview.png)
 
-**Read:** [Business report (PDF)](01-bank-marketing/reports/Bank_Marketing_Analysis_Report_Checkpoint2_Draft.pdf) · [All four pages and filter demonstrations](01-bank-marketing/README.md)
+Cellular contacts show higher observed conversion than unknown-channel records. But **31.9% of contacts have no recorded channel**. This limits decisions based on the channel ranking.
 
-### Insurance Claims — Claims Executive Overview
+**[Explore the four dashboards and filter examples](01-bank-marketing/README.md)** · **[Read the four-page report](01-bank-marketing/reports/Bank_Marketing_Analysis_Report_Checkpoint2_Draft.pdf)**
+
+## 02 — Insurance Claims
+
+Claims teams monitor workload and resolution. Finance teams track how claimed amounts move through approval and payment.
 
 ![Insurance Claims Executive Overview](02-insurance-claims/screenshots/01-claims-executive-overview.png)
 
-**Read:** [Business report (PDF)](02-insurance-claims/reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf) · [Both pages and filter demonstrations](02-insurance-claims/README.md)
+The dashboard separates **claims resolved** from **claims approved**. It also compares claimed, approved, and paid values. That helps avoid treating different measures as if they mean the same thing.
 
-### Sales & Profitability — Executive Sales Overview
+**[Explore both dashboards and filter examples](02-insurance-claims/README.md)** · **[Read the four-page report](02-insurance-claims/reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf)**
+
+## 03 — Sales & Profitability
+
+A company can increase sales without improving profit. Management needs to see the cost, discount, and segment patterns behind revenue.
 
 ![Sales and Profitability Executive Overview](03-sales-profitability/screenshots/01-executive-sales-overview.png)
 
-**Read:** [Business report (PDF)](03-sales-profitability/reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf) · [Both pages and filter demonstrations](03-sales-profitability/README.md)
+The Enterprise segment records an aggregate **$614.5K loss** despite substantial sales. The dashboard helps investigate this result across products, countries, and periods.
 
-## What interaction demonstrates
+**[Explore both dashboards and filter examples](03-sales-profitability/README.md)** · **[Read the four-page report](03-sales-profitability/reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf)**
 
-Power BI visuals share a **filter context**. For example, selecting an age band in Bank Marketing changes the conversion and contact KPIs for that segment; selecting an insurance plan changes claim-status and financial distributions; and selecting December 2014 in Sales enables meaningful month-on-month and year-on-year comparisons. A selection **filters or highlights existing data**; it does not alter source records. Each case includes screenshots of the filtered state so reviewers without Power BI can still see the behaviour.
+## How the dashboards work
 
-## Open and explore the real Power BI projects
+Power BI visuals are connected. When you select a bar, month, plan, or customer group, related cards and charts **filter or cross-highlight** the selected data. The original records do not change.
 
-The repository includes **native Power BI Project (`.pbip`) files** and their corresponding `.Report` and `.SemanticModel` folders. They are not HTML imitations and are not `.pbix` binaries.
+For example:
 
-1. Download/clone this repository on Windows with a recent version of **Power BI Desktop**.
-2. Run `Configure-DataSources.ps1` in PowerShell to update the project's local data-source paths to your extracted folder. (This changes *local* TMDL source paths only.)
-3. Open `01-bank-marketing/MarketingContacts.pbip`, `02-insurance-claims/Insurance_Pets.pbip`, or `03-sales-profitability/Sales_Profitability.pbip`.
-4. Select **Refresh** if needed. Test category selections and clear selections to return to the full-period report.
+- **Bank Marketing:** Select the **45–59** age group. The cards show that group's contact volume and conversion rate.
+- **Insurance Claims:** Select a plan or claim status. Related claim counts and financial charts update.
+- **Sales & Profitability:** Select **December 2014**. Month-on-month and year-on-year measures show comparisons for that month.
 
-The data files are inside each case folder's `data/` directory. If Windows restricts PowerShell scripts, you can follow the manual path-update instructions in [SETUP.md](SETUP.md) instead. You can also open the projects in Desktop and **Save As `.pbix`** for a single-file copy; those binaries are not claimed to be included here.
+Each project includes screenshots of its baseline dashboards and selected states. You can inspect the interaction examples without Power BI Desktop.
 
-## Important analytical boundaries
+## Open the editable projects
 
-- **Bank marketing:** `unknown` contact channel is **31.9%** of records; it should not be discarded. The source lacks a reliable year/unique customer ID. Call duration is a *post-contact* indicator, not a pre-call targeting variable. Group comparisons are observational.
-- **Insurance:** A **synthetic** dataset. The resolved-status rate is **1,235/1,543 = 80.04%**; the approval rate **87.61%** uses a different denominator. Paid-to-claimed **36.50%** is a payment-progress ratio, **not an insurance loss ratio or profit margin**. The underlying currency is not documented; any `R` or `$` display in earlier presentation material is an assumption, not source evidence. There are four synthetic December 2026 claims after the 1 December 2026 review date.
-- **Sales:** Sales **$118.73M**, reported profit **$16.89M**. Enterprise has an aggregate **$614.5K loss** at **−3.13% margin**; all 58 loss-making rows are in Enterprise. Aggregated discount comparisons do not establish that discounting alone caused the losses. MoM/YoY measures are intentionally blank unless one Year-Month is selected.
-- **Source and rights:** Marketing data are derived from publicly available bank-marketing data and circulated in the separate Term Deposit project; the Financial Sample workbook is distributed as a Microsoft Power BI sample. They are attributed in the case-specific data notes and should not be mistaken for proprietary client records. Insurance data are synthetic.
+These are genuine **Power BI Project (`.pbip`)** files. Each includes its report and semantic-model definitions. They are not HTML replicas or exported `.pbix` files.
 
-## Repository layout
+1. Download or clone the repository on a Windows computer with Power BI Desktop.
+2. Run `Configure-DataSources.ps1` to point the models to the included source files.
+3. Open the relevant `.pbip` file and refresh the data.
+4. Select a visual to explore its filtered view. Clear the selection to return to the overview.
 
-```
+See **[SETUP.md](SETUP.md)** for manual source-path instructions.
+
+## Read the results carefully
+
+The case studies are analytical exercises. They do not represent claims of work for a commercial client.
+
+- **Marketing:** Results are based on contact records, not confirmed unique customers. Missing channel values and unknown campaign years limit interpretation. Call duration is measured during or after the call.
+- **Insurance:** The data are **synthetic**. Approval and resolution rates have different denominators. The source does not specify a currency. Paid-to-claimed is **not** a profit margin or insurance loss ratio.
+- **Sales:** The Microsoft Financial Sample uses USD. Enterprise's loss is a source-data result. It does not prove that discounts alone caused the loss. MoM/YoY values require one selected month.
+
+The reports explain the findings, assumptions, and proposed next steps. See **[VALIDATION.md](VALIDATION.md)** for checks performed and the remaining Power BI Desktop verification.
+
+## Repository structure
+
+```text
 power-bi-portfolio/
-├── README.md
-├── SETUP.md
-├── Configure-DataSources.ps1
-├── VALIDATION.md
 ├── 01-bank-marketing/
 │   ├── MarketingContacts.pbip
 │   ├── MarketingContacts.Report/
 │   ├── MarketingContacts.SemanticModel/
-│   ├── data/ · screenshots/ · reports/
-│   └── README.md
+│   └── data/ · screenshots/ · reports/ · README.md
 ├── 02-insurance-claims/
 │   ├── Insurance_Pets.pbip
 │   ├── Insurance_Pets.Report/
 │   ├── Insurance_Pets.SemanticModel/
-│   ├── data/ · screenshots/ · reports/
-│   └── README.md
-└── 03-sales-profitability/
-    ├── Sales_Profitability.pbip
-    ├── Sales_Profitability.Report/
-    ├── Sales_Profitability.SemanticModel/
-    ├── data/ · screenshots/ · reports/
-    └── README.md
+│   └── data/ · screenshots/ · reports/ · README.md
+├── 03-sales-profitability/
+│   ├── Sales_Profitability.pbip
+│   ├── Sales_Profitability.Report/
+│   ├── Sales_Profitability.SemanticModel/
+│   └── data/ · screenshots/ · reports/ · README.md
+├── Configure-DataSources.ps1
+├── SETUP.md
+├── VALIDATION.md
+└── README.md
 ```
 
-See [VALIDATION.md](VALIDATION.md) for the scope of completed checks and outstanding local refresh verification. This portfolio is built from supplied PBIP project definitions and genuine Desktop screenshots; it is **not claimed** that Power BI Desktop was launched in this environment.
-
-**Author:** Nicholas Perikli · **Portfolio assembled:** December 2026
+**Author:** Nicholas Perikli · **Portfolio:** December 2026
