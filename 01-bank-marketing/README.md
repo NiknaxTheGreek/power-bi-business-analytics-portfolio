@@ -1,65 +1,82 @@
-# Term Deposit Marketing
+# 01 — Term Deposit Marketing
 
-## Business purpose
+**Business question:** Which outreach patterns are associated with subscriptions, and how reliable are the comparisons?
 
-This case helps a bank review the effectiveness of term-deposit outreach. The report joins an overall campaign result with customer, channel, contact-frequency, and call-duration breakdowns so a marketing or analytics team can identify segments worth investigating and plan more informed tests.
+Marketing teams need to track conversion. They also need to see who was contacted, through which channel, and how often.
 
-The dataset contains 40,000 contacts and 2,896 subscriptions, for an overall conversion rate of 7.24%. The `unknown` channel category is kept visible because missing channel information is itself a data-quality issue and may be concentrated in particular periods or records.
+This case examines **40,000 contact records** and **2,896 successful subscriptions**. The overall conversion rate is **7.24%**.
 
-## Report pages
+[Read the four-page analytical report](reports/Bank_Marketing_Analysis_Report_Checkpoint2_Draft.pdf) · [Back to the portfolio](../README.md)
 
-### 1. Campaign Overview
+## What the dashboards show
 
-The top cards establish the scale and outcome of the campaign: total contact records, subscriptions, and conversion rate. The channel, education, occupation, housing-loan, and marital-status bars compare conversion rates across groups. These views answer **where response rates differ**; the counts behind each rate still matter because a high rate from a small group may represent few customers.
+### Page 1 — Campaign Overview
+
+**What happened?** The cards show contacts, subscriptions, and conversion. Bar charts compare channels, occupation, education, housing loans, and marital status.
+
+**Why it matters:** A high conversion rate is not enough on its own. The underlying contact count matters too.
 
 ![Campaign Overview](screenshots/01-campaign-overview.png)
 
-![Campaign Overview selection example](screenshots/01-campaign-overview-selection.png)
+**Try a selection.** Click a category. Related KPIs and charts reflect that slice of the campaign.
 
-### 2. Customer Segmentation
+![Campaign Overview — selected category](screenshots/01-campaign-overview-selection.png)
 
-Contact volume by age group shows where campaign effort was concentrated; conversion by age group shows how those groups responded. The personal-loan chart adds context about the contacted population, while the occupation scatter compares average account balance, conversion rate, and contact volume. In the captured selection example, choosing the 45–59 age band narrows the visible context to roughly 13K contacts, a 5.98% conversion rate, average age 51.3, and average balance about 1.52K. This is an interactive slice of the same data, not a change to the source records.
+### Page 2 — Customer Segmentation
+
+**Where is response strongest?** Age charts compare contact volume with conversion. A personal-loan chart adds context. The occupation scatter shows average balance, conversion, and group size.
+
+The **60+ group converts at 18.02%**, but it contains only **727 records**. That is a promising pattern to investigate, not proof that age causes conversion.
 
 ![Customer Segmentation](screenshots/02-customer-segmentation.png)
 
-![Customer Segmentation selection example](screenshots/02-customer-segmentation-selection.png)
+**Try a selection.** The captured **45–59** age band shows about **13K contacts** and **5.98% conversion**. Its average age is 51.3, and average balance is about 1.52K in source units.
 
-The analytical question is whether outreach volume and response are aligned. The report does not establish that age, occupation, or balance causes subscription; it helps identify segments for follow-up analysis or controlled campaign tests.
+![Customer Segmentation — 45–59 selected](screenshots/02-customer-segmentation-selection.png)
 
-### 3. Campaign Analysis
+### Page 3 — Campaign Analysis
 
-Contact-frequency charts compare the number of records in each number-of-contacts band with conversion. Monthly channel comparisons show how the channel mix varies across the campaign period. The channel mix and subscription-outcome bars help distinguish audience composition from response. The captured selection state shows how a chosen campaign-frequency slice changes the cards and related charts.
+**Do repeated contacts help?** One-contact records convert at **8.59%**. Records associated with six or more contacts convert at **4.81%**.
 
-Repeated contacts can reflect persistence, but they can also signal diminishing returns. The view is intended to help evaluate that trade-off, not to recommend repeated contact without considering consent, cost, and customer experience. Month/channel spikes should be checked against segment size and data completeness before being treated as a stable pattern.
+The charts compare frequency bands, contact volume, months, and channels. They show where performance differs. They do not prove that repeated calls cause lower conversion.
 
 ![Campaign Analysis](screenshots/03-campaign-analysis.png)
 
-![Campaign Analysis selection example](screenshots/03-campaign-analysis-selection.png)
+**Try a selection.** Choose a contact-frequency band. The cards and related charts update to show the selected group.
 
-### 4. Call Duration Analysis
+![Campaign Analysis — selected frequency](screenshots/03-campaign-analysis-selection.png)
 
-Cards summarize average and median call duration and compare average duration for subscribed and non-subscribed contacts. The duration-band charts show contact volume and conversion by duration; the two channel pies show **total call time** by channel for subscribed and non-subscribed outcomes. They are workload/time-share views, not conversion-rate pies.
+### Page 4 — Call Duration Analysis
 
-In the captured `10+ min` selection example, the average duration is about 919.5 seconds and the median is 810 seconds. This describes the selected band. Duration is only known after a call, so it is a post-contact diagnostic and must not be treated as a feature available for pre-call targeting.
+**What differs between successful and unsuccessful calls?** Successful calls average **682.96 seconds**. Unsuccessful calls average **221.41 seconds**.
+
+Duration bands compare conversion and contact volume. Two pie charts show each channel's **share of total call time** for subscribed and unsuccessful records. They do not show conversion rates.
 
 ![Call Duration Analysis](screenshots/04-call-duration-analysis.png)
 
-![Call Duration Analysis selection example](screenshots/04-call-duration-analysis-selection.png)
+**Try a selection.** In the captured **10+ minute** group, average duration is about **919.5 seconds**. The median is **810 seconds**.
 
-## Interactions
+![Call Duration Analysis — 10+ minutes selected](screenshots/04-call-duration-analysis-selection.png)
 
-Selecting a bar or point applies a filter or highlight to related visuals according to the report's interaction settings. KPI changes therefore describe the selected slice; clear the selection to return to the full-campaign baseline. Compare rates with their underlying volumes and avoid causal interpretations from these observational summaries.
+## What the evidence means
 
-## Files
+**First, fix channel reporting.** The channel is unknown for **12,765 records (31.9%)**. Almost all those records fall in May and June. Channel comparisons may reflect differences in campaign timing or recording.
 
-- `MarketingContacts.pbip` — Power BI project entry point.
-- `MarketingContacts.Report/` and `MarketingContacts.SemanticModel/` — native report and model definitions; keep them beside the `.pbip` file.
-- `data/term-deposit-marketing-2020.csv` — source data included for reproducibility.
-- `screenshots/` — four dashboard pages and four captured selection states, cropped to the report canvas.
+**Next, test outreach practices.** Lower conversion after more recorded contacts has several possible explanations. A controlled test can help distinguish them.
 
-For setup, dataset cautions, and portfolio-wide interpretation, see the [portfolio README](../README.md).
+**Do not lengthen calls to chase conversion.** Duration is observed during or after a call. Longer calls may reflect customer engagement. The dashboard does not show that forcing longer calls improves outcomes.
 
+## How interaction works
 
-## Analytical report
+Click a bar, point, or category to filter or highlight linked visuals. Values change because the selected group changes. The source records stay the same.
 
-[Read the four-page data analyst report (PDF)](reports/Bank_Marketing_Analysis_Report_Checkpoint2_Draft.pdf). This is the reviewed Checkpoint 2 analytical draft; it is included as-is pending final Power BI reconciliation.
+Clear the selection to return to the full-campaign baseline.
+
+## Project files
+
+- **[Power BI project](MarketingContacts.pbip)** — opens the native report, with its accompanying `MarketingContacts.Report/` and `MarketingContacts.SemanticModel/` folders.
+- **[Source CSV](data/term-deposit-marketing-2020.csv)** — supports the reproducible calculations.
+- **[Analysis report](reports/Bank_Marketing_Analysis_Report_Checkpoint2_Draft.pdf)** — four-page Checkpoint 2 draft, pending final Desktop reconciliation.
+- **`screenshots/`** — four report pages and four selected states.
+
+**Limitations:** Contact records are not verified unique customers. The year and campaign identifiers are missing. These are observational findings, not causal claims. See [setup instructions](../SETUP.md) and [validation notes](../VALIDATION.md).
