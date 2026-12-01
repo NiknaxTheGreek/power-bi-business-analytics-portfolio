@@ -1,51 +1,72 @@
-# Sales & Profitability
+# 03 — Sales & Profitability
 
-## Business purpose
+**Business question:** Where do sales generate profit, and where do costs or discounts put margins under pressure?
 
-This case looks beyond sales volume to the economics behind it. Decision-makers need to see whether revenue converts into profit, how discounts and cost of goods sold affect margins, and where performance differs by month, country, product, or customer segment. The report provides an executive trend view and a deeper profitability diagnostic.
+Management cannot judge performance from revenue alone. It needs to compare sales with costs, discounts, and profit across products, countries, and customer segments.
 
-Across the full sample, sales are approximately **$118.73M**, gross sales **$127.93M**, discounts **$9.21M**, COGS **$101.83M**, and profit **$16.89M**. Profit margin is profit divided by sales (**14.23%**); discount rate is discounts divided by gross sales (**7.20%**). These definitions keep related measures comparable.
+This case uses the **Microsoft Financial Sample**. It contains **$118.73M in sales** and **$16.89M in profit**. The overall profit margin is **14.23%**.
 
-## Report pages
+[Read the four-page analytical report](reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf) · [Back to the portfolio](../README.md)
 
-### 1. Executive Sales Overview
+## What the dashboards show
 
-Headline cards show sales, gross sales, units sold, profit, discounts, profit margin, discount rate, and COGS. Date and month controls support period review. Monthly trend visuals place gross sales, net sales, and COGS together, then show profit margin alongside discount rate, units sold, and discounts versus profit. The design makes it easier to spot whether rising sales are accompanied by proportionate costs, heavier discounts, or weaker margin.
+### Page 1 — Executive Sales Overview
 
-The country and segment comparisons show where sales are concentrated; the product and country profit views show whether sales scale and profit contribution tell the same story. The captured date/point selection changes the report context and exposes a month tooltip. Clear the selection to restore full-period totals.
+**How is the business performing?** KPI cards show sales, gross sales, units, discounts, COGS, profit, and margin.
+
+Monthly charts compare revenue with costs. Product, country, and segment charts show where performance is concentrated.
 
 ![Executive Sales Overview](screenshots/01-executive-sales-overview.png)
 
-![Executive Sales Overview date and point selection example](screenshots/01-executive-sales-overview-selection.png)
+**Try a selection.** Select a country, product, or period. Related charts and measures reflect that view.
 
-### 2. Profitability Analysis
+![Executive Sales Overview — selected period](screenshots/01-executive-sales-overview-selection.png)
 
-This page adds COGS as a share of sales, year-to-date sales and profit, loss-making record count/rate, and segment-level sales, profit, margin, and discount rate. Country and product profit bars show where profit is earned; the discount-band chart helps investigate the relationship between discount levels and margin.
+Revenue is not the same as profitability. Sales can rise while higher costs or discounts reduce the value retained.
 
-The full-period segment table highlights **Enterprise** as a loss-making segment (about **−$614.5K**, **−3.13% margin**) while **Government** contributes about **$11.39M** profit at a **21.69% margin**. These are investigation leads for pricing, cost, and deal-mix review; segment summaries alone do not prove that discounting caused a loss.
+### Page 2 — Profitability Analysis
 
-### Why the monthly growth cards may show `--`
+**Which segments make or lose money?** The page compares profit and margin by segment, country, and product. It also shows discount bands, COGS share, and loss-making records.
 
-The month-over-month sales/profit and year-over-year sales measures are defined for one selected `Year-Month`. With `All` selected there is no single comparison month, so the measures intentionally return blank rather than display an invalid aggregate growth rate. Select one month to compare it with the preceding month and the same month one year earlier. In the captured **2014-12** selection, the cards show **122.85% MoM sales growth**, **235.06% MoM profit growth**, and **123.51% YoY sales growth**. The rest of the page is then evaluated in that selected-month context.
+**Enterprise records an aggregate loss of about $614.5K**, with a **−3.13% margin**. All **58 loss-making rows** are in Enterprise.
 
-![Profitability Analysis with all months selected](screenshots/02-profitability-analysis-all-months.png)
+**Government contributes about $11.39M in profit**, at a **21.69% margin**. The difference deserves closer review of cost, discount, and product mix.
 
-![Profitability Analysis with December 2014 selected](screenshots/02-profitability-analysis-dec-2014.png)
+![Profitability Analysis — all months](screenshots/02-profitability-analysis-all-months.png)
 
-## Interactions
+### Why some growth cards show `--`
 
-Selecting a month, segment, country, or product updates the relevant filter context and can cross-filter or highlight related visuals. KPI values change because they are recalculated for the selected slice; the source workbook remains unchanged. For valid comparisons, use the same period and check both the selected value and the baseline. Full-period KPIs and single-month KPIs answer different questions.
+Month-on-month and year-on-year comparisons need **one selected Year-Month**. With all months selected, the measures deliberately remain blank.
 
-## Files
+Select **December 2014** to see a valid example. The captured view shows **122.85% MoM sales growth**, **235.06% MoM profit growth**, and **123.51% YoY sales growth**.
 
-- `Sales_Profitability.pbip` — Power BI project entry point.
-- `Sales_Profitability.Report/` and `Sales_Profitability.SemanticModel/` — native report and model definitions; keep them beside the `.pbip` file.
-- `data/Financial Sample.xlsx` — Microsoft Financial Sample source workbook supplied with the project.
-- `screenshots/` — two dashboard pages plus captured date/month interaction states, cropped to the report canvas.
+![Profitability Analysis — December 2014 selected](screenshots/02-profitability-analysis-dec-2014.png)
 
-For setup, dataset cautions, and portfolio-wide interpretation, see the [portfolio README](../README.md).
+## What the evidence means
 
+**For finance:** Track profit margin alongside sales and COGS. This shows whether revenue growth translates into stronger financial performance.
 
-## Analytical report
+**For commercial teams:** Compare segments, products, countries, and discount levels. These patterns help decide which deals or pricing practices deserve investigation.
 
-[Read the four-page data analyst report (PDF)](reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf). This is the reviewed Checkpoint 2 analytical draft; it is included as-is pending final Power BI reconciliation.
+**For management:** Review Enterprise before making broad discount changes. The data show a loss, but do not prove that discounts alone caused it.
+
+## How interaction works
+
+Click a country, segment, product, or month to filter or cross-highlight linked visuals. KPI values are recalculated for that selection.
+
+The source workbook does not change. Clear selections to return to full-period results.
+
+## Measures and data
+
+**Profit margin = profit ÷ sales.** **Discount rate = discounts ÷ gross sales.** Both use the totals for the selected filter context.
+
+The source covers **September 2013 to December 2014**. Values are in **USD**. This is a sample dataset, not a live company's reported results.
+
+## Project files
+
+- **[Power BI project](Sales_Profitability.pbip)** — native report and model, with `Sales_Profitability.Report/` and `Sales_Profitability.SemanticModel/`.
+- **[Financial Sample workbook](data/Financial%20Sample.xlsx)** — the reporting source.
+- **[Analysis report](reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf)** — four-page Checkpoint 2 draft, pending final Desktop reconciliation.
+- **`screenshots/`** — dashboard pages and selected-period examples.
+
+See [setup instructions](../SETUP.md) and [validation notes](../VALIDATION.md).
