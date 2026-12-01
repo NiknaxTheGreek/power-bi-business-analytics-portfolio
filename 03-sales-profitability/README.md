@@ -1,41 +1,41 @@
-# Sales & Profitability | Revenue, Costs & Margin
+# Sales & Profitability — Enterprise Discount Economics
 
-**Business decision:** Where does revenue translate into profit, and where should management investigate margin pressure?
+**Decision:** Investigate an Enterprise-only discount guardrail. Do not assume that reducing discounts will leave sales volume unchanged.
 
-**[Open both interactive HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html)** · [Native Power BI project](Sales_Profitability.pbip) · [Four-page report](reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf) · [Original Power BI screenshots](screenshots/) · [Portfolio home](../README.md)
+**[Read the four-page report](reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf)** · [Open both HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html) · [Native Power BI project](Sales_Profitability.pbip) · [Power BI screenshots](screenshots/) · [Portfolio home](../README.md)
 
-## The problem
+## The business question
 
-Sales growth can conceal weak profitability. Finance and commercial teams need to compare net sales, cost of goods sold, discounts and product mix in the same view.
+Which segments, products and countries generate profit? Why does Enterprise lose money despite substantial revenue? Which corrective actions deserve commercial testing?
 
-The **Microsoft Financial Sample** contains **700 records** spanning **September 2013 to December 2014**. Values are in USD.
+The project uses the **Microsoft Financial Sample**: **700 observations**, September 2013–December 2014, in USD.
+
+## What the report establishes
+
+**Headline performance:** **$118.73M sales**, **$16.89M reported profit** and **14.23% weighted profit margin**. Government contributes **$11.39M**, or **67.41%** of total profit.
+
+**Enterprise is the loss centre:** Enterprise reports **−$614,545.63** in aggregate profit. All **58 loss-making observations** occur in that segment. Its aggregate result is negative across every country and product.
+
+**The accounting explanation:** In each of the **100 Enterprise observations**, **COGS = 96% of gross sales**. This leaves just **4% before discounts**. All 58 loss-making observations have discounts above that threshold.
+
+**The proposed scenario:** Capping Enterprise discounts at **4% of gross sales per record** changes the fixed-volume modelled result to approximately **+$162,776**. The **$777,321 improvement is arithmetic, not a forecast**. It assumes unchanged demand, gross prices and COGS.
+
+**Other signals:** The US has the highest sales but lowest country margin (**11.97%**). Paseo leads product profit (**$4.80M**), while Amarilla has the highest product margin (**15.86%**). Geography, product mix and cost structure all merit investigation.
+
+## Recommended decisions
+
+**First:** Confirm the Enterprise 96% cost ratio and what costs would do if sales volume changed.
+
+**Next:** Assess a **targeted 4% discount-cap pilot**, including contracts, retention, competitive response and margin safeguards. Do not impose a company-wide cap.
+
+**Then:** Monitor country-by-segment and product-by-segment scorecards, particularly the US, Velo / Small Business and Carretera / Enterprise.
 
 ## What I built
 
-One Power BI report with two connected pages: **Executive Sales Overview** and **Profitability Analysis**. These track revenue, discounts, COGS, profit and margin by month, product, country and customer segment.
+One native Power BI project with **two connected pages**: Executive Sales Overview and Profitability Analysis. These compare sales, COGS, discounts, profit and margin across months, products, countries and segments.
 
-Selecting a segment, product or month changes related measures. The screenshots show **two full dashboards** and **two selection examples**. The independent HTML version provides browser filtering.
+The model uses Power Query, a date table and DAX. Selecting a single Year–Month enables meaningful MoM/YoY growth cards. The [screenshot collection](screenshots/) contains **two baseline views and two selected-period examples**. The linked HTML dashboards are independent browser reconstructions.
 
-## Findings that matter
+**Technical assets:** [Power BI project](Sales_Profitability.pbip) · [Source workbook](data/Financial%20Sample.xlsx) · [Source notes](data/README.md) · [Metric dictionary](../docs/METRICS_AND_ASSUMPTIONS.md)
 
-**Revenue alone masks risk.** The sample has **$118.73M in sales** and **$16.89M in profit**. The overall margin is **14.23%**.
-
-**Enterprise is the priority review segment.** It records **$19.61M in sales** and an aggregate **$614,545.63 loss** (**−3.13% margin**). All **58 loss-making records** occur in this segment. Discount levels, cost structure and product mix need to be evaluated jointly.
-
-**Government provides the main profit contribution.** It records **$11.39M profit**, representing about **67.4% of total profit**.
-
-**Month comparisons require a month.** MoM/YoY growth measures are intentionally blank when **all months** are selected. Selecting **December 2014** allows a like-for-like comparison.
-
-## Recommended decision
-
-Investigate Enterprise pricing and cost economics before testing targeted commercial changes. Do not introduce a company-wide discount cap from descriptive analysis alone.
-
-## Data, measures and limitations
-
-- **Source:** [Microsoft Financial Sample workbook](data/Financial%20Sample.xlsx); see [provenance](data/README.md).
-- **Profit:** Net sales − COGS. **Profit margin:** Profit ÷ net sales.
-- **Discount rate:** Discounts ÷ gross sales; calculate from sums within the selected context.
-- **Limits:** Historical sample, not a live business. Segment differences are observational, not controlled causal effects.
-- **Details:** [Metric definitions](../docs/METRICS_AND_ASSUMPTIONS.md) and [validation record](../VALIDATION.md).
-
-**Open the editable project:** Download the **complete** repository, not just the small `.pbip` pointer file. Follow [SETUP.md](../SETUP.md).
+**Limitations:** A teaching sample, not client financial records. Profit excludes expenses beyond COGS. The modelled cap does not account for churn, negotiation, contract terms or operating-cost changes. See [validation notes](../VALIDATION.md) and [setup](../SETUP.md).
