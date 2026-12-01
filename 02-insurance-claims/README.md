@@ -1,5 +1,10 @@
 # 02 — Pet Insurance Claims Operations
 
+**[Open the complete 2-page HTML dashboard set](https://bi-portfolio-dashboard-previews.vercel.app/insurance-claims-operations.html)** · [Original Power BI project (.pbip)](Insurance_Pets.pbip)
+
+*The HTML dashboard is an independent browser reproduction. The Power BI project contains the native report.*
+
+
 **Business question:** How many claims are moving through the process, and how much value has been approved or paid?
 
 An insurer needs to monitor claim volumes and outcomes. Operations teams watch the workload. Finance teams track amounts claimed, approved, and paid.
