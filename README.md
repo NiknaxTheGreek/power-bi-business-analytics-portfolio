@@ -1,51 +1,57 @@
 # Power BI Portfolio
 
-**Three business cases · Eight Power BI dashboard pages · Three analytical reports**
+**Three business cases · Eight native Power BI report pages · Three four-page analytical reports**
 
-I build business intelligence reports that connect data to decisions. These case studies cover marketing conversion, insurance claims operations and sales profitability.
+Business intelligence should answer a decision, not simply display a chart.
 
-Each case has a **complete interactive HTML dashboard set**, an **editable Power BI project**, and a **four-page business report**. The dashboard screenshots are grouped in the respective project folders, not repeated here.
+These projects use **Power Query, data modelling, DAX and Power BI** to investigate marketing performance, insurance operations and sales profitability. The **analytical reports are the starting point**. The dashboards let reviewers explore the evidence behind each finding.
 
-## Case studies
+## 01 · Term Deposit Marketing — Fix data quality before changing outreach
 
-### 01 · Term Deposit Marketing
+**Business question:** Which contact and customer groups convert, and are the comparisons reliable enough to guide campaign decisions?
 
-**The question.** Which outreach patterns are linked to subscriptions, and can the channel data support reliable decisions?
+The dataset contains **40,000 contact records** and **2,896 subscriptions**: **7.24% conversion** (95% Wilson interval: 6.99–7.50%). Cellular contacts convert at **8.96%**, but **31.9% of records have an unknown channel**. Of these, **97.5% occur in May–June**. The channel ranking may reflect differences in data capture or campaign context.
 
-The campaign records **40,000 contacts**, **2,896 subscriptions** and **7.24% conversion**. Yet **31.9% of channel values are unknown**. Improving classification is the first recommendation. Contact-frequency and call-duration patterns need controlled evaluation before any policy changes.
+One-contact records convert at **8.59%** versus **4.81%** for records with six or more contacts. This calls for a test, not an automatic restriction on follow-up calls.
 
-**[Explore the four HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/term-deposit-marketing.html)** · [Power BI project](01-bank-marketing/MarketingContacts.pbip) · [Business report](01-bank-marketing/reports/Bank_Marketing_Analysis_Report_Checkpoint2_Draft.pdf) · [Case study](01-bank-marketing/README.md)
+**Recommended decision:** Audit channel capture first. Then test a proposed two-contact cap against current practice. Measure conversion, cost per subscription and customer experience.
 
-### 02 · Insurance Claims Operations
+**[Read the marketing report](01-bank-marketing/reports/Bank_Marketing_Analysis_Report_Checkpoint2_Draft.pdf)** · [Explore all 4 HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/term-deposit-marketing.html) · [Native Power BI project](01-bank-marketing/MarketingContacts.pbip) · [Case study](01-bank-marketing/README.md)
 
-**The question.** How are claims progressing, and how do claimed, approved and paid values compare?
+## 02 · Insurance Claims — Reconcile the payment pipeline
 
-This **synthetic** insurance portfolio contains **1,543 claims** and **751 policies**. **80.04%** of claims are resolved. **87.61%** of resolved claims have approved or paid outcomes. The dashboards separate workload tracking from financial progression.
+**Business question:** Which claims have reached a decision, and how do requested, approved and recorded paid amounts compare?
 
-**[Explore the two HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/insurance-claims-operations.html)** · [Power BI project](02-insurance-claims/Insurance_Pets.pbip) · [Business report](02-insurance-claims/reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf) · [Case study](02-insurance-claims/README.md)
+This **synthetic** portfolio contains **1,543 claims** across **751 policies**. **1,235 claims (80.04%)** have resolved statuses. Of these, **1,082 (87.61%)** are approved or paid.
 
-### 03 · Sales & Profitability
+The source records **14.18M requested**, **8.14M approved** and **5.18M paid**, in **unspecified source currency units**. The **2.96M difference between approved and paid amounts** matches **410 claims still marked APPROVED**. That reconciles the reported figures; it does **not** establish that a payment is overdue.
 
-**The question.** Which segments generate profit, and where do cost and discount patterns require attention?
+**Recommended decision:** Match approved claims to payment evidence. Confirm approval dates, due dates and status definitions before assessing settlement delays.
 
-Microsoft's Financial Sample records **$118.73M in sales** and **$16.89M in profit**. Margin is **14.23%**. The Enterprise segment records an aggregate **$614.5K loss**. That finding supports a focused commercial review, not an automatic company-wide discount change.
+**[Read the insurance report](02-insurance-claims/reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf)** · [Explore both HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/insurance-claims-operations.html) · [Native Power BI project](02-insurance-claims/Insurance_Pets.pbip) · [Case study](02-insurance-claims/README.md)
 
-**[Explore the two HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html)** · [Power BI project](03-sales-profitability/Sales_Profitability.pbip) · [Business report](03-sales-profitability/reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf) · [Case study](03-sales-profitability/README.md)
+## 03 · Sales & Profitability — Investigate Enterprise discount economics
 
-## How to explore
+**Business question:** Where does revenue translate into profit, and which pricing decisions deserve a controlled assessment?
 
-**In a browser:** Open a linked HTML dashboard set. Select a bar, category or month to update the displayed analysis. These are independent browser implementations using source-derived data. They are **not embedded Power BI reports**.
+Microsoft's **700-record Financial Sample** reports **$118.73M in sales**, **$16.89M in profit** and a **14.23% margin**. Government contributes **67.41% of total profit**. Enterprise, however, records a **$614,546 loss**.
 
-**In Power BI Desktop:** [Download the complete repository](https://github.com/NiknaxTheGreek/power-bi-portfolio/archive/refs/heads/main.zip), including each `.pbip` file and its accompanying report/model folders. Follow [setup instructions](SETUP.md). Selecting a visual filters or cross-highlights related measures; it never changes the source data.
+The report identifies the accounting mechanism. In every Enterprise record, **COGS equals 96% of gross sales**. That leaves a **4% margin before discounts**. All **58 loss-making Enterprise records** have discounts above 4% of gross sales.
 
-**For evidence:** Read the four-page reports and browse each project's original Power BI [screenshot collection](docs/REVIEW_GUIDE.md). The reports are **Checkpoint 2 analytical drafts**. Their limitations and validation status are stated explicitly.
+A modelled **4% Enterprise discount cap** changes reported profit from approximately **−$614,546 to +$162,776**, *only if gross sales and COGS stay unchanged*. This is arithmetic scenario analysis, **not** a forecast of customer behaviour or realised profit.
 
-## Method and verification
+**Recommended decision:** Assess an Enterprise-only discount guardrail. First verify the cost assumption, contracts, sales-volume risk and customer retention. Do not apply a blanket discount reduction.
 
-**Tools:** Power BI Desktop, Power Query, DAX, Power BI Project (`.pbip`/TMDL), Python, CSV and Excel.
+**[Read the sales report](03-sales-profitability/reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf)** · [Explore both HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html) · [Native Power BI project](03-sales-profitability/Sales_Profitability.pbip) · [Case study](03-sales-profitability/README.md)
 
-The [metric dictionary](docs/METRICS_AND_ASSUMPTIONS.md) defines key measures. [Data provenance](docs/DATA_PROVENANCE.md) explains where the sources come from. The [review guide](docs/REVIEW_GUIDE.md) maps each dashboard to its business question.
+## How to review the work
 
-An automated [source-data validation script](scripts/validate_portfolio.py) checks control totals, report assets and local documentation links. [Desktop validation notes](VALIDATION.md) distinguish captured evidence from checks that still require Power BI Desktop.
+**Start with the reports.** Each four-page PDF presents the business question, figures, interpretation, recommendations and limitations. They remain labelled **Checkpoint 2 analytical drafts**.
 
-**Author:** Nicholas Perikli · December 2026 · Independent portfolio case studies, not commissioned client work.
+**Explore each complete dashboard set.** The linked HTML versions allow browser-based exploration. They are **independent reconstructions**, not embedded Power BI reports. The original Power BI screenshots and captured filter examples are grouped within each case study.
+
+**Inspect the native work.** [Download the full repository](https://github.com/NiknaxTheGreek/power-bi-portfolio/archive/refs/heads/main.zip) to open the three editable `.pbip` projects in Power BI Desktop. Each project requires its accompanying report and semantic-model folders. Follow the [setup guide](SETUP.md).
+
+**Review the evidence.** See [metric definitions](docs/METRICS_AND_ASSUMPTIONS.md), [source provenance](docs/DATA_PROVENANCE.md), the [five-minute review guide](docs/REVIEW_GUIDE.md) and [automated source-data checks](scripts/validate_portfolio.py). These checks do **not** replace a fresh Power BI Desktop validation of DAX and visual interactions.
+
+**Author:** Nicholas Perikli · December 2026 · Independent portfolio work, not commissioned client analysis.
