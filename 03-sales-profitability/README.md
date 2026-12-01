@@ -1,57 +1,49 @@
-# Sales & Profitability | Margin and Commercial Decisions
+# Sales & Profitability | Why Revenue Is Not the Whole Story
 
-## Business question
+## The business question
 
 **How does profitability vary across products, countries and customer segments, and what role do sales, costs and discounts play in determining financial performance?**
 
-## Dataset: what we can investigate
+Strong sales can conceal weak margins. To understand performance, we need to see not only what customers bought, but what the company retained after discounts and costs.
 
-The **Microsoft Financial Sample** contains **700 monthly-dated observations** from September 2013 to December 2014. It covers six products, five countries and five customer segments.
+## The dataset and what it makes possible
 
-| Fields | What they allow us to investigate |
+The **Microsoft Financial Sample** contains **700 observations** dated September 2013–December 2014. Its commercial and financial fields support several linked questions:
+
+| Data available | Business analysis enabled |
 |---|---|
-| `Segment`, `Country`, `Product`, `Discount Band` | Where revenue, profit and discounts are concentrated |
-| `Units Sold`, `Sale Price`, `Manufacturing Price` | Quantity and price context for commercial comparisons |
-| `Gross Sales`, `Discounts`, `Sales` | The difference between gross and realised sales |
-| `COGS`, `Profit` | How costs and discounts relate to reported profit and margin |
-| `Date`, month and year | Monthly performance and comparable time periods |
+| `Segment`, `Country`, `Product`, `Discount Band` | Compare margins across customer groups, markets and products |
+| `Units Sold`, `Sale Price`, `Manufacturing Price` | Examine quantities and pricing |
+| `Gross Sales`, `Discounts`, `Sales` | Reconcile gross and net sales |
+| `COGS`, `Profit` | Identify margin pressure and loss-making records |
+| `Date`, `Month Number`, `Year` | Compare financial performance across months |
 
-The source is a teaching sample, not verified customer transactions or a commissioned financial audit. Profit excludes operating costs beyond COGS.
+These are **sample records**, not a real client's accounts. The reported profit is sales minus COGS; it does not include all operating expenses.
 
-## Method: how the evidence was found
+I used Power Query, a date table and DAX to calculate **net sales = gross sales − discounts**, **profit = net sales − COGS** and **weighted margin = total profit ÷ total sales**. I then compared margins by segment, country, product and month.
 
-I used Power Query and DAX with a date table to calculate sales, profit, weighted margins and discount rates by segment, country, product and month.
+## What emerged from the analysis
 
-**Net sales = gross sales − discounts. Profit = net sales − COGS.**
+**The headline business is profitable, but not every segment is.** Total sales are **$118.73M** and reported profit **$16.89M**, a **14.23% margin**. Government contributes **$11.39M** in profit. Enterprise records an aggregate **$614,545.63 loss**. All **58 loss-making observations** fall in Enterprise.
 
-**Weighted profit margin = total profit ÷ total sales.**
+**Enterprise has very little room for discounts.** Across all **100 Enterprise observations**, COGS equal **96% of gross sales**. Only **4% remains before discounts**. Every loss-making Enterprise observation has a discount above that threshold. This accounts for the recorded loss mathematically.
 
-The analytical report independently reconciles these identities on all **700 observations**. It then examines loss-making records by segment and discount band.
+**The proposed improvement is a scenario, not a forecast.** A **4% Enterprise-only discount cap**, keeping gross sales and COGS fixed, produces approximately **+$162,776 modelled profit** instead of the recorded loss. Customers might buy less under a different discount policy. The scenario cannot quantify that response.
 
-## Findings: what answers the question
+Country and product comparisons reinforce why aggregate revenue is insufficient. The US leads sales but has the lowest country margin (**11.97%**). Paseo has the most product profit (**$4.80M**), while Amarilla has the highest product margin (**15.86%**).
 
-**Overall and segment performance.** The sample has **$118.73M sales** and **$16.89M reported profit**, a **14.23% margin**. Government contributes **$11.39M (67.41%)** of total profit. Enterprise records **−$614,545.63** and a **−3.13% margin**. All **58 loss-making observations** belong to Enterprise.
+## What should commercial management do?
 
-**Geography and products.** The United States has the highest country sales (**$25.03M**) but the lowest margin (**11.97%**). Paseo generates the most product profit (**$4.80M**), while Amarilla has the highest product margin (**15.86%**). Volume and margin efficiency therefore tell different stories.
+First verify the Enterprise cost relationship. Then evaluate a targeted discount policy, checking sales volume, contract obligations, customer retention and realised margin. Do not apply Enterprise's 4% threshold to other segments automatically.
 
-**Enterprise accounting mechanism.** In every one of its **100 observations**, **COGS = 96% of gross sales**. This leaves **4% before discounts**. All 58 loss-making observations carry discounts above 4% of gross sales. This arithmetically explains the negative reported profits in this source.
+## See the dashboards explain the findings
 
-**Scenario—not forecast.** Under fixed gross sales and COGS, limiting each Enterprise discount to **4% of gross sales** changes modelled Enterprise profit to approximately **+$162,776**, an arithmetic improvement of about **$777,321**. The result does **not** predict customer response, demand, retention or realised business profit.
+The native report moves from **Executive Sales Overview** to **Profitability Analysis**. Selecting a product, segment or single month changes the relevant view. A specific Year–Month selection enables comparable MoM and YoY cards.
 
-## Decision and measurement
+**[View the illustrated Power BI walkthrough](DASHBOARD_WALKTHROUGH.md)** — native Power BI dashboard screenshots are embedded beside explanations of baseline and selected states.
 
-**First:** Verify the 96% Enterprise COGS relationship and how cost scales with volume.
+[Explore both HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html) · [Native Power BI project](Sales_Profitability.pbip) · [Four-page analytical PDF](reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf) · [Source workbook](data/Financial%20Sample.xlsx)
 
-**Next:** Assess an Enterprise-specific discount-cap pilot. Monitor sales volume, margin, contract compliance and retention. Do not apply a blanket policy across other segments.
+The HTML dashboard is a separate implementation. The PDF is a Checkpoint 2 draft. See [source information](data/README.md), [metric definitions](../docs/METRICS_AND_ASSUMPTIONS.md), [setup](../SETUP.md) and [validation](../VALIDATION.md).
 
-**Then:** Use country-by-segment and product-by-segment scorecards to investigate US margin and weaker product–segment combinations.
-
-## Dashboards, report and source
-
-The native Power BI case study contains **Executive Sales Overview** and **Profitability Analysis**, with a date table and DAX time-intelligence measures. Selecting a single Year–Month enables meaningful MoM/YoY measures. [Original screenshots and selected states](screenshots/) remain available together; the HTML dashboards are a separate browser implementation.
-
-**[Explore the complete HTML dashboard set](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html)** · [Editable Power BI project](Sales_Profitability.pbip) · [Analytical PDF](reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf) · [Source workbook](data/Financial%20Sample.xlsx) · [Source notes](data/README.md)
-
-The PDF is a Checkpoint 2 analytical draft. The fixed-volume discount scenario cannot capture churn, negotiations, competition or operating costs. See [metric definitions](../docs/METRICS_AND_ASSUMPTIONS.md), [setup](../SETUP.md) and [validation](../VALIDATION.md).
-
-[Back to the portfolio](../README.md).
+[Back to the portfolio](../README.md)
