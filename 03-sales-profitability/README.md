@@ -1,41 +1,57 @@
-# Sales & Profitability — Enterprise Discount Economics
+# Sales & Profitability | Margin and Commercial Decisions
 
-**Decision:** Investigate an Enterprise-only discount guardrail. Do not assume that reducing discounts will leave sales volume unchanged.
+## Business question
 
-**[Read the four-page report](reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf)** · [Open both HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html) · [Native Power BI project](Sales_Profitability.pbip) · [Power BI screenshots](screenshots/) · [Portfolio home](../README.md)
+**How does profitability vary across products, countries and customer segments, and what role do sales, costs and discounts play in determining financial performance?**
 
-## The business question
+## Dataset: what we can investigate
 
-Which segments, products and countries generate profit? Why does Enterprise lose money despite substantial revenue? Which corrective actions deserve commercial testing?
+The **Microsoft Financial Sample** contains **700 monthly-dated observations** from September 2013 to December 2014. It covers six products, five countries and five customer segments.
 
-The project uses the **Microsoft Financial Sample**: **700 observations**, September 2013–December 2014, in USD.
+| Fields | What they allow us to investigate |
+|---|---|
+| `Segment`, `Country`, `Product`, `Discount Band` | Where revenue, profit and discounts are concentrated |
+| `Units Sold`, `Sale Price`, `Manufacturing Price` | Quantity and price context for commercial comparisons |
+| `Gross Sales`, `Discounts`, `Sales` | The difference between gross and realised sales |
+| `COGS`, `Profit` | How costs and discounts relate to reported profit and margin |
+| `Date`, month and year | Monthly performance and comparable time periods |
 
-## What the report establishes
+The source is a teaching sample, not verified customer transactions or a commissioned financial audit. Profit excludes operating costs beyond COGS.
 
-**Headline performance:** **$118.73M sales**, **$16.89M reported profit** and **14.23% weighted profit margin**. Government contributes **$11.39M**, or **67.41%** of total profit.
+## Method: how the evidence was found
 
-**Enterprise is the loss centre:** Enterprise reports **−$614,545.63** in aggregate profit. All **58 loss-making observations** occur in that segment. Its aggregate result is negative across every country and product.
+I used Power Query and DAX with a date table to calculate sales, profit, weighted margins and discount rates by segment, country, product and month.
 
-**The accounting explanation:** In each of the **100 Enterprise observations**, **COGS = 96% of gross sales**. This leaves just **4% before discounts**. All 58 loss-making observations have discounts above that threshold.
+**Net sales = gross sales − discounts. Profit = net sales − COGS.**
 
-**The proposed scenario:** Capping Enterprise discounts at **4% of gross sales per record** changes the fixed-volume modelled result to approximately **+$162,776**. The **$777,321 improvement is arithmetic, not a forecast**. It assumes unchanged demand, gross prices and COGS.
+**Weighted profit margin = total profit ÷ total sales.**
 
-**Other signals:** The US has the highest sales but lowest country margin (**11.97%**). Paseo leads product profit (**$4.80M**), while Amarilla has the highest product margin (**15.86%**). Geography, product mix and cost structure all merit investigation.
+The analytical report independently reconciles these identities on all **700 observations**. It then examines loss-making records by segment and discount band.
 
-## Recommended decisions
+## Findings: what answers the question
 
-**First:** Confirm the Enterprise 96% cost ratio and what costs would do if sales volume changed.
+**Overall and segment performance.** The sample has **$118.73M sales** and **$16.89M reported profit**, a **14.23% margin**. Government contributes **$11.39M (67.41%)** of total profit. Enterprise records **−$614,545.63** and a **−3.13% margin**. All **58 loss-making observations** belong to Enterprise.
 
-**Next:** Assess a **targeted 4% discount-cap pilot**, including contracts, retention, competitive response and margin safeguards. Do not impose a company-wide cap.
+**Geography and products.** The United States has the highest country sales (**$25.03M**) but the lowest margin (**11.97%**). Paseo generates the most product profit (**$4.80M**), while Amarilla has the highest product margin (**15.86%**). Volume and margin efficiency therefore tell different stories.
 
-**Then:** Monitor country-by-segment and product-by-segment scorecards, particularly the US, Velo / Small Business and Carretera / Enterprise.
+**Enterprise accounting mechanism.** In every one of its **100 observations**, **COGS = 96% of gross sales**. This leaves **4% before discounts**. All 58 loss-making observations carry discounts above 4% of gross sales. This arithmetically explains the negative reported profits in this source.
 
-## What I built
+**Scenario—not forecast.** Under fixed gross sales and COGS, limiting each Enterprise discount to **4% of gross sales** changes modelled Enterprise profit to approximately **+$162,776**, an arithmetic improvement of about **$777,321**. The result does **not** predict customer response, demand, retention or realised business profit.
 
-One native Power BI project with **two connected pages**: Executive Sales Overview and Profitability Analysis. These compare sales, COGS, discounts, profit and margin across months, products, countries and segments.
+## Decision and measurement
 
-The model uses Power Query, a date table and DAX. Selecting a single Year–Month enables meaningful MoM/YoY growth cards. The [screenshot collection](screenshots/) contains **two baseline views and two selected-period examples**. The linked HTML dashboards are independent browser reconstructions.
+**First:** Verify the 96% Enterprise COGS relationship and how cost scales with volume.
 
-**Technical assets:** [Power BI project](Sales_Profitability.pbip) · [Source workbook](data/Financial%20Sample.xlsx) · [Source notes](data/README.md) · [Metric dictionary](../docs/METRICS_AND_ASSUMPTIONS.md)
+**Next:** Assess an Enterprise-specific discount-cap pilot. Monitor sales volume, margin, contract compliance and retention. Do not apply a blanket policy across other segments.
 
-**Limitations:** A teaching sample, not client financial records. Profit excludes expenses beyond COGS. The modelled cap does not account for churn, negotiation, contract terms or operating-cost changes. See [validation notes](../VALIDATION.md) and [setup](../SETUP.md).
+**Then:** Use country-by-segment and product-by-segment scorecards to investigate US margin and weaker product–segment combinations.
+
+## Dashboards, report and source
+
+The native Power BI case study contains **Executive Sales Overview** and **Profitability Analysis**, with a date table and DAX time-intelligence measures. Selecting a single Year–Month enables meaningful MoM/YoY measures. [Original screenshots and selected states](screenshots/) remain available together; the HTML dashboards are a separate browser implementation.
+
+**[Explore the complete HTML dashboard set](https://bi-portfolio-dashboard-previews.vercel.app/sales-and-profitability.html)** · [Editable Power BI project](Sales_Profitability.pbip) · [Analytical PDF](reports/Sales_Profitability_Analysis_Report_Checkpoint2_Draft.pdf) · [Source workbook](data/Financial%20Sample.xlsx) · [Source notes](data/README.md)
+
+The PDF is a Checkpoint 2 analytical draft. The fixed-volume discount scenario cannot capture churn, negotiations, competition or operating costs. See [metric definitions](../docs/METRICS_AND_ASSUMPTIONS.md), [setup](../SETUP.md) and [validation](../VALIDATION.md).
+
+[Back to the portfolio](../README.md).

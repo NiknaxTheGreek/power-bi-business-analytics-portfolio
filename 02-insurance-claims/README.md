@@ -1,39 +1,59 @@
-# Insurance Claims — Lifecycle & Payment Visibility
+# Insurance Claims Operations | Workload, Outcomes and Payments
 
-**Decision:** Reconcile claims approved but not recorded as paid. Confirm the timing rules before calling any payment overdue.
+## Business question
 
-**[Read the four-page report](reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf)** · [Open both HTML dashboards](https://bi-portfolio-dashboard-previews.vercel.app/insurance-claims-operations.html) · [Native Power BI project](Insurance_Pets.pbip) · [Power BI screenshots](screenshots/) · [Portfolio home](../README.md)
+**How can claims operations and finance teams monitor claim outcomes, identify areas requiring attention, and evaluate the progression of claims from submission through approval and payment?**
 
-## The business question
+## Dataset: what we can investigate
 
-How many claims have reached a decision? Where is work still pending? What do requested, approved and paid amounts actually represent?
+This case uses **synthetic pet-insurance records**, linked by `policy_id`.
 
-This independent case study uses **synthetic pet-insurance data**. It does not describe a real insurer.
+| Table and fields | What they allow us to investigate |
+|---|---|
+| Claims: `claim_id`, `policy_id`, `claim_type`, `claim_status` | Claim-level activity, current outcomes and status mix |
+| Claims: `claim_date`, `claim_amount`, `approved_amount`, `paid_amount` | Claim-month trends and the bridge from requested to approved and recorded paid amounts |
+| Claims: `latest_payment_date` | A recorded payment date where available, **not** a full event history |
+| Policies: `plan_type`, `policy_status`, `start_date`, `end_date`, `monthly_premium` | Comparisons by policy plan, status and coverage characteristics |
+| Policies: `province`, `species`, `breed`, customer and pet IDs | Portfolio composition by geography and pet characteristics |
 
-## What the report establishes
+The source contains **1,543 claims** and **751 policies**. Current statuses are snapshots. The data have no documented currency or reliable approval/due-date history.
 
-**Claim status:** There are **1,543 claims** across **751 policies**. **308** remain in SUBMITTED or ASSESSED statuses. **1,235 (80.04%)** are resolved. Of those, **1,082 (87.61%)** have APPROVED or PAID outcomes.
+## Method: how the evidence was found
 
-**Financial progression:** The source records **14.18 million requested**, **8.14 million approved** and **5.18 million paid** in *unspecified source currency units*. The report prints an **R** symbol, but the synthetic data do **not** establish ZAR.
+I used a claims fact table and a linked policy dimension. DAX measures count claims in each status and sum requested, approved and paid amounts. The PDF reproduces status, plan, claim-type and financial summaries from source data.
 
-**The payment bridge:** The **2,964,421.75** difference between approved and paid amounts matches the approved amounts on **410 claims currently marked APPROVED**. It is a reconciliation category—not proof of delay, outstanding debt or a missed settlement deadline.
+**Resolved = APPROVED + PAID + REJECTED.**
 
-**Plan comparison:** The synthetic approval rates are **89.50% for Core**, **88.34% for Accident** and **85.25% for Comprehensive**. These differences do not establish real differences in plan quality.
+**Resolution rate = resolved claims ÷ all claims.**
 
-## Recommended decisions
+**Approval rate = (APPROVED + PAID) ÷ resolved claims.**
 
-**First:** Reconcile APPROVED-stage records with actual payment evidence. Add approval dates, due dates and reliable event histories.
+These rates have **different denominators**. A count of all dimension policies is also distinct from a count of policies associated with filtered claims.
 
-**Next:** Publish clear definitions of submitted, assessed, approved, rejected, paid and resolved. Keep the denominator of each KPI visible.
+## Findings: what answers the question
 
-**Then:** Add payment-date reporting and policy exposure before using trends to assess operations. Current monthly sums use **claim date**, not settlement date.
+**Workload and outcomes.** Of **1,543 claims**, **157 are SUBMITTED** and **151 ASSESSED**: **308** pending-status claims. **1,235 (80.04%)** are in resolved statuses. **1,082 / 1,235 = 87.61%** of resolved claims are APPROVED or PAID.
 
-## What I built
+**Financial progression.** Recorded totals are **14,181,826.26 claimed**, **8,140,155.11 approved** and **5,175,733.36 paid**, in **unspecified currency units**. The difference, **2,964,421.75**, reconciles exactly to the approved amounts on **410 claims currently marked APPROVED**. It does not show when those claims should have been paid.
 
-One native Power BI project with **two connected pages**: Claims Executive Overview and Financial Analysis. One monitors claim statuses and plan composition. The other compares requested, approved and paid amounts.
+**Plan and claim type.** Observed approval among resolved claims is **89.50% Core**, **88.34% Accident** and **85.25% Comprehensive**. Claim-type comparisons show variation in workload and financial totals. Since the sample is synthetic, these are demonstrations of monitoring, not evidence of real plan effectiveness.
 
-Selecting a plan, type or status filters or cross-highlights related visuals. The [screenshot collection](screenshots/) contains **two baseline report pages and two selected states**. The HTML dashboards are an independent browser reproduction.
+**Time attribution.** Monthly financial charts group amounts by **claim date**, not payment date. The generator produces some future-dated 2026 records relative to the November 2026 report.
 
-**Technical assets:** [Power BI project](Insurance_Pets.pbip) · [Claims table](data/fact_claims.csv) · [Policy table](data/dim_policy.csv) · [Source notes](data/README.md) · [Metric dictionary](../docs/METRICS_AND_ASSUMPTIONS.md)
+## Decision and measurement
 
-**Limitations:** Synthetic statuses are snapshots, not real process histories. No approval timestamps, contractual due dates, earned premiums or validated currency. The report also contains future-dated synthetic claims relative to its November 2026 report date. See [validation notes](../VALIDATION.md) and [setup](../SETUP.md).
+**First:** Reconcile the 410 APPROVED-status records against payment evidence and check the definitions used to move claims into PAID.
+
+**Next:** Capture approval timestamps, due dates and complete payment events. Only then measure settlement delays and outstanding obligations.
+
+**Then:** Monitor claim counts, resolution and approval rates separately by policy plan and claim type. Add exposure denominators before using the trends for operating policy.
+
+## Dashboards, report and source
+
+The original Power BI case study has **Claims Executive Overview** and **Financial Analysis**. Selecting a plan, status or claim type filters or highlights related visuals. [Power BI screenshots and selected states](screenshots/) are grouped together. The HTML version is independently built for browser exploration.
+
+**[Explore the complete HTML dashboard set](https://bi-portfolio-dashboard-previews.vercel.app/insurance-claims-operations.html)** · [Editable Power BI project](Insurance_Pets.pbip) · [Analytical PDF](reports/Insurance_Claims_Analysis_Report_Checkpoint2_Draft.pdf) · [Claims data](data/fact_claims.csv) · [Policy data](data/dim_policy.csv)
+
+The PDF remains a Checkpoint 2 draft and uses **R as a presentation assumption**, not a currency documented by the source. No real insurer performance or actuarial inference is claimed. See [provenance](data/README.md), [metric definitions](../docs/METRICS_AND_ASSUMPTIONS.md), [setup](../SETUP.md) and [validation](../VALIDATION.md).
+
+[Back to the portfolio](../README.md).
